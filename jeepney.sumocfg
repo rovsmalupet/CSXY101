@@ -3,8 +3,9 @@
 <configuration>
     <input>
         <net-file value="network/santarosa_3brgy.net.xml"/>
-        <route-files value="demand/jeepneys.rou.xml,demand/traffic.rou.xml,demand/passengers.rou.xml"/>
-        <additional-files value="network/barangays.poly.xml,network/jeepney_stops.add.xml"/>
+        <!-- what both ways share: python run.py stops / flagdown adds its passengers (and stops) -->
+        <route-files value="demand/jeepneys.rou.xml,demand/traffic.rou.xml"/>
+        <additional-files value="network/barangays.poly.xml"/>
     </input>
     <time>
         <begin value="0"/>

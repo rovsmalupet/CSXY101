@@ -4,19 +4,30 @@ A small SUMO simulation of three barangays of Santa Rosa, Laguna: **Macabling, P
 Balibago**. It has only the roads jeepneys run on there, cut at the barangay boundaries, the
 jeepneys driving them in both directions, random passengers riding them, and a little other traffic.
 
+It compares two ways jeepneys pick up passengers: **at fixed stops** about every 200 m, or **by
+flag-down**, wherever a passenger is waiting.
+
 ## Run it
 
-You need [SUMO](https://eclipse.dev/sumo/) (tested with 1.27.0). From this folder:
+You need [SUMO](https://eclipse.dev/sumo/) (tested with 1.27.0) and Python 3. From this folder:
 
 ```bash
-sumo-gui -c jeepney.sumocfg                                  # opens the map; press play
-sumo -c jeepney.sumocfg --tripinfo-output tripinfo.xml       # no window: every trip in tripinfo.xml
+python run.py flagdown      # opens sumo-gui, press play: passengers flag jeepneys down
+python run.py stops         # opens sumo-gui, press play: jeepneys stop only at the pickup spots
+python run.py compare       # both, without a window, one after the other, and a table of both
 ```
 
-`tripinfo.xml` has each vehicle's trip, and each passenger's walk, wait and ride. Add
-`--stop-output stops.xml` to see where each jeepney stopped and who got on or off.
+- The simulation runs a whole day (0 to 86,400 s). Add `--end 3600` to stop after one hour.
+- `--nogui` runs one way without a window. `--log` prints every flag-down, boarding and drop-off.
+- Each run writes `output/<way>/`:
+  - `tripinfo.xml`: every vehicle's trip, and every passenger's walks, wait and ride;
+  - `stops.xml`: every jeepney stop;
+  - `summary.json`: the numbers in the table;
+  - `sumo.log`: SUMO's messages.
+- `compare` also writes `output/comparison.csv`.
+- Any other option goes to SUMO, for example `--seed 7`.
 
-The simulation runs a whole day (0 to 86,400 s). Add `--end 3600` to stop after one hour.
+`sumo-gui -c jeepney.sumocfg` opens the roads with only the jeepneys and the other traffic, without passengers.
 
 ## The roads
 
@@ -45,22 +56,64 @@ day.
 
 - Vehicle type `jeepney`: 7 m long, 2.1 m wide, 22 seats, top speed 60 km/h, yellow.
 - Jeepneys enter at one road end already moving, as if they came from outside, and leave at the other end.
-- They pick up and drop off passengers at roadside spots along the way (below). With passengers and other traffic, a trip takes 1 to 2 minutes longer than in the table.
+- They pick up and drop off passengers in one of the two ways below.
 
 To change how often jeepneys come, edit `period` (seconds) in each `<flow>` of `demand/jeepneys.rou.xml`.
 
 ## The passengers
 
-Random passengers, 240 an hour on average (one every 15 s), all day: 5,784 in a day.
+Random passengers, 240 an hour on average (one every 15 s), all day: 5,657 in a day. Each one
+appears at a random time, at a random point by one of the jeepney roads. They are going to a
+random point at least 300 m further along a line. **Both ways have exactly the same passengers.**
+Only how they get on and off differs.
 
-- **Pickup spots:** 44 roadside spots, about every 200 m along each line, on both sides of each road (`network/jeepney_stops.add.xml`). Lines on the same road share its spots.
-- Each passenger appears at a random time on the sidewalk next to a random spot, walks to it and waits. They take the first jeepney with a free seat going their way (any line that stops at both spots). They ride at least 300 m to a random later spot, then walk off along the sidewalk.
-- A jeepney stops at a spot only when someone is waiting there for it, or someone on board gets off there (SUMO's on-demand stops). It stops for at least 5 s, plus 2 s for each passenger getting on.
-- This is SUMO's own boarding, not the agent-based part yet: nobody flags a jeepney down or decides anything.
+### Fixed stops: `python run.py stops`
 
-In a whole day with the defaults, passengers waited 2.5 min for a jeepney on average and rode 850 m.
-Jeepneys stopped 7,641 times and drove past 8,766 spots where nobody was getting on or off. At most
-11 of the 22 seats were taken.
+- 44 pickup spots, about every 200 m along each line (`network/jeepney_stops.add.xml`). Lines on the same road share its spots.
+- A passenger walks along the sidewalk to the spot nearest them and takes the first jeepney going their way that has a free seat (any line that stops at both spots). They get off at the spot nearest where they are going and walk the rest.
+- A jeepney stops at a spot only when someone is waiting there for it, or someone on board gets off there (SUMO's on-demand stops).
+
+### Flag-down: `python run.py flagdown`
+
+A passenger waits by the road where they are. `run.py` makes the jeepneys stop for them, with a
+simpler version of the thesis's flag-down controller (`starosa_bayan/run.py`):
+
+- A waiting passenger flags the nearest jeepney going their way that:
+  - is within 200 m,
+  - has a free seat (seats promised to other passengers count as taken),
+  - and can still stop in time.
+- That jeepney gets two stops: beside the passenger, and where they are going. SUMO only lets a passenger on a jeepney that will stop where they are going.
+- A full jeepney drives past. If the flagged jeepney drives past anyway, or the passenger gets on another one, its stops are cancelled and they flag the next one.
+- Jeepneys stop nowhere else. Nobody walks: passengers get off right where they are going.
+- Unlike the thesis's controller, passengers don't flag while still walking, and there is no event log beyond SUMO's outputs.
+
+In both ways, a jeepney stops for at least 5 s, plus 2 s for each passenger getting on.
+
+## Comparing them
+
+`python run.py compare` runs a whole day of each (about 10 minutes in all) and prints this (seed 42):
+
+| | Fixed stops | Flag-down |
+|---|---:|---:|
+| Passengers who arrived (of 5,657) | 5,637 | 5,638 |
+| Walk to the jeepney (mean) | 0.74 min | 0 |
+| Wait by the road (mean) | 2.42 min | 2.56 min |
+| Wait by the road (longest) | 6.65 min | 7.83 min |
+| Ride (mean) | 1.87 min | 2.13 min |
+| Walk from the jeepney (mean) | 0.86 min | 0 |
+| **Door to door (mean)** | **5.89 min** | **4.69 min** |
+| Jeepney stops | 7,371 | 10,370 |
+| Jeepney stop (mean) | 5.2 s | 5.0 s |
+| Jeepney trip (mean) | 4.87 min | 5.18 min |
+| Car and motorcycle time loss (mean) | 52.9 s | 53.3 s |
+| Collisions (SUMO warnings) | 1 | 5 |
+
+- **Passengers:** with flag-down, door to door is 1.2 min (20%) shorter, because nobody walks to or from a spot. They wait a little longer (8 s on average) and ride longer (16 s).
+- **Jeepneys:** with flag-down, jeepneys stop 41% more often (where each passenger is, instead of at shared spots), so each trip takes 0.3 min (6%) longer.
+- **Other traffic:** barely affected either way.
+- The 20 or so passengers who didn't arrive were still on their way when the day ended.
+
+These numbers are from one run with stand-in demand (240 passengers and 480 vehicles an hour), not a calibrated result.
 
 ## Other traffic
 
@@ -71,7 +124,7 @@ Street), 480 an hour in all, at random times. Each goes out at one of the other 
 - 70% are motorcycles and 30% cars, the share in the thesis's Balibago traffic count.
 - They use the thesis's `car` and `motorcycle` types. Motorcycles can squeeze past jeepneys in the same lane (sublanes).
 - They enter already moving, like the jeepneys.
-- SUMO warns of a few collisions a day: 6 with the defaults, 1 without passengers. They happen when a car moves in beside a jeepney slowing for a spot (sublanes). Collisions only give a warning (`collision.action`): nobody is removed.
+- SUMO warns of a few collisions a day (table above). They happen when a car moves in beside a jeepney slowing down to stop (sublanes). Collisions only give a warning (`collision.action`): nobody is removed.
 
 To change the number of passengers or vehicles, run for example
 `python tools/make_demand.py --passengers 120 --vehicles 60` (both per hour).
@@ -80,12 +133,15 @@ To change the number of passengers or vehicles, run for example
 
 | File | What it is |
 |---|---|
-| `jeepney.sumocfg` | The simulation: which files to load, one whole day, sublanes of 0.4 m |
+| `run.py` | Runs either way (with the flag-down controller) or compares both |
+| `jeepney.sumocfg` | What both ways share: the roads, jeepneys and other traffic, one whole day, sublanes of 0.4 m |
 | `network/santarosa_3brgy.net.xml` | The roads |
 | `network/barangays.poly.xml` | The three barangay outlines, drawn in sumo-gui |
-| `network/jeepney_stops.add.xml` | The 44 pickup spots |
-| `demand/jeepneys.rou.xml` | The jeepney type, the six routes with their stops, and a flow for each |
-| `demand/passengers.rou.xml` | The random passengers: where each one appears, gets on and gets off |
+| `network/jeepney_stops.add.xml` | Fixed stops: the 44 pickup spots |
+| `demand/jeepneys.rou.xml` | The jeepney type, the six routes and a flow for each |
+| `demand/jeepneys_stops.rou.xml` | Fixed stops: the same jeepneys, with an on-demand stop at every spot they pass |
+| `demand/passengers_stops.rou.xml` | Fixed stops: the passengers, walking to and from the spots |
+| `demand/passengers_flagdown.rou.xml` | Flag-down: the same passengers, waiting where they are |
 | `demand/traffic.rou.xml` | The car and motorcycle types and their flows between the road ends |
 | `data/barangays.geojson` | The three barangay boundaries (longitude, latitude) |
 | `tools/build_from_thesis.py` | How the roads and jeepneys were made (below) |
@@ -95,17 +151,17 @@ To change the number of passengers or vehicles, run for example
 
 `tools/build_from_thesis.py` takes the SUMO network and jeepney lines of the PASADA thesis
 project (its `starosa_bayan` folder). It keeps only the edges those lines drive, plus the other
-direction of each road. It cuts them where they leave the three barangays and writes every file
-above. It isn't needed to run the simulation. To make the files again, with SUMO, `shapely` and
-`pyproj` installed:
+direction of each road. It cuts them where they leave the three barangays and writes the roads,
+the jeepneys and `jeepney.sumocfg`. It isn't needed to run the simulation. To make the files
+again, with SUMO, `shapely` and `pyproj` installed:
 
 ```bash
 python tools/build_from_thesis.py --thesis ../PASADA-abm-starosa-bayan/starosa_bayan
 ```
 
-`tools/make_demand.py` then adds the pickup spots, the jeepneys' stops, the passengers and the
-other traffic. It only needs SUMO, and always gives the same files (the randomness has a fixed
-seed). Run it again after `build_from_thesis.py`, which writes the jeepney routes without stops:
+`tools/make_demand.py` then makes the pickup spots, the jeepneys with stops, both passenger files
+and the other traffic. It only needs SUMO, and always gives the same files (the randomness has a
+fixed seed). Run it again after `build_from_thesis.py`:
 
 ```bash
 python tools/make_demand.py

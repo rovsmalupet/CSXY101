@@ -1,21 +1,26 @@
-"""Add random passengers and a little other traffic to the jeepney simulation.
+"""Make the passengers and the other traffic, for both ways jeepneys can pick people up.
+
+The project compares two ways (python run.py stops / flagdown / compare):
+    stops      jeepneys stop only at pickup spots, about every SPACING_M. Passengers walk to the spot
+               nearest them, ride to the spot nearest where they are going and walk the rest
+    flagdown   passengers wait where they are and flag a jeepney down. It stops beside them and drops
+               them off where they are going (run.py makes it stop)
+Both have the same passengers: the same random times, start points and destinations by the road.
 
 Run it after tools/build_from_thesis.py, which writes the roads and jeepney lines it reads:
 
     python tools/make_demand.py
 
 Writes (relative to this project folder):
-    network/jeepney_stops.add.xml   roadside spots where jeepneys pick up and drop off, about every SPACING_M
-                                    along each line
-    demand/jeepneys.rou.xml         the same lines, with a stop at every spot they pass. The stops are on
-                                    demand: a jeepney only stops where someone gets on or off
-    demand/passengers.rou.xml       random passengers. Each appears on the sidewalk, walks to a spot, rides
-                                    any jeepney going their way for at least MIN_RIDE_M, then walks off
-    demand/traffic.rou.xml          random cars and motorcycles, each coming in at one road end and leaving
-                                    at another
+    network/jeepney_stops.add.xml        stops: the pickup spots
+    demand/jeepneys_stops.rou.xml        stops: the lines of demand/jeepneys.rou.xml with a stop at every
+                                         spot they pass, on demand: only when someone gets on or off there
+    demand/passengers_stops.rou.xml      stops: the passengers, walking to and from the spots
+    demand/passengers_flagdown.rou.xml   flagdown: the same passengers, waiting where they are
+    demand/traffic.rou.xml               both: random cars and motorcycles between the road ends
 
-Needs SUMO (SUMO_HOME set, for sumolib). Running it again gives the same files: the passengers and spots
-come from a fixed seed (--seed), and the old stops of the jeepney lines are replaced.
+Needs SUMO (SUMO_HOME set, for sumolib). Running it again gives the same files: the randomness has a
+fixed seed (--seed).
 """
 
 import argparse
@@ -34,14 +39,17 @@ HERE = Path(__file__).resolve().parent.parent
 NET = HERE / "network" / "santarosa_3brgy.net.xml"
 JEEPNEYS = HERE / "demand" / "jeepneys.rou.xml"
 STOPS = HERE / "network" / "jeepney_stops.add.xml"
-PASSENGERS = HERE / "demand" / "passengers.rou.xml"
+JEEPNEYS_STOPS = HERE / "demand" / "jeepneys_stops.rou.xml"
+PASSENGERS_STOPS = HERE / "demand" / "passengers_stops.rou.xml"
+PASSENGERS_FLAGDOWN = HERE / "demand" / "passengers_flagdown.rou.xml"
 TRAFFIC = HERE / "demand" / "traffic.rou.xml"
 
-SPACING_M = 200                    # a pickup spot about every 200 m along each line
-SPOT_LENGTH_M = 15                 # room for one jeepney (7 m) and its gap
-EDGE_MARGIN_M = 5                  # keep spots this far from the ends of a road piece (crosswalks, junctions)
-FIRST_SPOT_M = 60                  # no spot in a line's first 60 m: its jeepneys come in at full speed
-STOP_S = 5                         # a jeepney stops at least 5 s; boarding adds 2 s per passenger (vType)
+SPACING_M = 200                    # stops: a pickup spot about every 200 m along each line
+SPOT_LENGTH_M = 15                 # stops: room for one jeepney (7 m) and its gap
+EDGE_MARGIN_M = 5                  # stops: spots this far from the ends of a road piece (crosswalks, junctions)
+KERB_MARGIN_M = 10                 # passengers stand this far from the ends of a road piece (thesis: KERB_MARGIN)
+FIRST_M = 60                       # no spot and nobody waiting in a line's first 60 m: its jeepneys come in at full speed
+STOP_S = 5                         # both: a jeepney stops at least 5 s; boarding adds 2 s per passenger (vType)
 MIN_RIDE_M = 300                   # nobody rides a jeepney for less than this
 PASSENGERS_PER_HOUR = 240          # one new passenger every 15 s on average, all day
 VEHICLES_PER_HOUR = 120            # cars and motorcycles coming in at each road end, all day
@@ -75,6 +83,17 @@ def offsets(net, edges):
     return out, total
 
 
+def load_jeepneys():
+    """The jeepney file as a tree (comments kept), the text before its root, {route: edges}, {line: route}."""
+    text = JEEPNEYS.read_text(encoding="utf-8")
+    prolog = text[:text.index("<routes")]
+    tree = ET.ElementTree(ET.fromstring(text[len(prolog):], ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))))
+    routes = {r.get("id"): r.get("edges").split() for r in tree.getroot().iter("route")}
+    lines = {f.get("line"): f.get("route") for f in tree.getroot().iter("flow")}
+    return tree, prolog, routes, lines
+
+
+# ------------------------------------------------------------------------------ stops: the pickup spots
 def place_spots(net, routes):
     """Spots along every line, about SPACING_M apart. Lines sharing a road share its spots."""
     spots = []                                                   # [{id, edge, lane, start, end, name}]
@@ -86,7 +105,7 @@ def place_spots(net, routes):
         def along(spot):
             return offs[index[spot["edge"]]] + spot["end"]
 
-        last = FIRST_SPOT_M - SPACING_M
+        last = FIRST_M - SPACING_M
         while last + SPACING_M <= total - EDGE_MARGIN_M:
             target = last + SPACING_M
             lo, hi = last + SPACING_M / 2, target + SPACING_M / 2
@@ -104,7 +123,7 @@ def place_spots(net, routes):
                           length - EDGE_MARGIN_M)
                 d = offs[k] + end
                 taken = any(s["edge"] == eid and abs(s["end"] - end) < SPOT_LENGTH_M for s in spots)
-                if lo < d <= hi and d >= FIRST_SPOT_M and not taken and \
+                if lo < d <= hi and d >= FIRST_M and not taken and \
                         (best is None or abs(d - target) < abs(best[0] - target)):
                     best = (d, eid, lane, end)
             if best is None:                                     # no room near here: try further on
@@ -118,39 +137,20 @@ def place_spots(net, routes):
 
 
 def stops_of(net, routes, spots):
-    """Each line's spots in driving order, as [(metres along the route, spot)]."""
+    """Each route's spots in driving order, as [(metres along the route, spot)]."""
     out = {}
     for rid, edges in routes.items():
         offs, _ = offsets(net, edges)
         index = {eid: k for k, eid in enumerate(edges)}
         on = [(offs[index[s["edge"]]] + s["end"], s) for s in spots if s["edge"] in index]
-        out[rid] = sorted([(d, s) for d, s in on if d >= FIRST_SPOT_M], key=lambda x: x[0])
+        out[rid] = sorted([(d, s) for d, s in on if d >= FIRST_M], key=lambda x: x[0])
     return out
-
-
-def write_jeepneys(tree, prolog, route_stops):
-    """Put an on-demand stop at every spot into each jeepney route (replacing earlier ones)."""
-    root = tree.getroot()
-    for c in list(root):
-        if c.tag is ET.Comment and c.text.strip().startswith("Stops:"):
-            root.remove(c)
-    root.insert(0, ET.Comment(" Stops: added by tools/make_demand.py. Each route stops at every pickup spot on its way\n"
-                              "         (network/jeepney_stops.add.xml), but only when someone gets on or off there\n"
-                              f"         (onDemand), for at least {STOP_S} s. "))
-    for r in root.iter("route"):
-        for old in r.findall("stop"):
-            r.remove(old)
-        for _, s in route_stops[r.get("id")]:
-            ET.SubElement(r, "stop", busStop=s["id"], duration=str(STOP_S), onDemand="true")
-    ET.indent(tree, "    ")
-    body = ET.tostring(root, encoding="unicode").replace(" />", "/>")
-    JEEPNEYS.write_text(prolog + body + "\n", encoding="utf-8")
 
 
 def write_spots(spots, served_by):
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           "<!-- Generated by tools/make_demand.py: roadside spots where jeepneys pick up and drop off passengers,",
-           f"     about every {SPACING_M} m along each line. -->",
+           "<!-- Generated by tools/make_demand.py: roadside spots where jeepneys pick up and drop off passengers",
+           f"     (run.py stops), about every {SPACING_M} m along each line. -->",
            "<additional>"]
     for s in spots:
         xml.append(f'    <busStop id="{s["id"]}" name="{s["name"]}" lane="{s["lane"]}" startPos="{s["start"]:.2f}" '
@@ -159,46 +159,120 @@ def write_spots(spots, served_by):
     STOPS.write_text("\n".join(xml) + "\n", encoding="utf-8")
 
 
-def write_passengers(net, lines, route_stops, rng, per_hour):
-    """Passengers appearing at random times, at random spots, riding to a random later spot."""
-    order = {}                                                   # line -> {spot id: position in its stops}
-    for line, rid in lines.items():
-        order[line] = {s["id"]: k for k, (_, s) in enumerate(route_stops[rid])}
-    trips = {}                                                   # spot id -> [(line, [spots at least MIN_RIDE_M on])]
-    for line, rid in lines.items():
-        rs = route_stops[rid]
-        for k, (d, s) in enumerate(rs):
-            later = [t for dt, t in rs[k + 1:] if dt - d >= MIN_RIDE_M]
-            if later:
-                trips.setdefault(s["id"], []).append((line, later))
-    spot_ids = sorted(trips, key=lambda sid: int(sid.split("_")[1]))
-    spot = {s["id"]: s for _, rs in route_stops.items() for _, s in rs}
+def write_jeepneys_stops(tree, route_stops):
+    """A copy of the jeepney lines with an on-demand stop at every spot they pass."""
+    root = tree.getroot()
+    for r in root.iter("route"):
+        for _, s in route_stops[r.get("id")]:
+            ET.SubElement(r, "stop", busStop=s["id"], duration=str(STOP_S), onDemand="true")
+    ET.indent(tree, "    ")
+    body = ET.tostring(root, encoding="unicode").replace(" />", "/>")
+    JEEPNEYS_STOPS.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        "<!-- Generated by tools/make_demand.py (run.py stops): the jeepney lines of demand/jeepneys.rou.xml, each\n"
+        "     stopping at every pickup spot on its way (network/jeepney_stops.add.xml), but only when someone gets\n"
+        f"     on or off there (onDemand), for at least {STOP_S} s. -->\n" + body + "\n", encoding="utf-8")
 
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           f"<!-- Generated by tools/make_demand.py: random passengers, {per_hour} an hour on average, all day.",
-           "     Each appears on the sidewalk, walks to a pickup spot, rides any jeepney going their way at least",
-           f"     {MIN_RIDE_M} m and walks off. -->",
-           "<routes>"]
-    t, n = rng.expovariate(per_hour / 3600), 0
+
+# ------------------------------------------------------------------------------ passengers
+def roadside(net, edges):
+    """Where along a route passengers can stand, and a jeepney can stop beside them:
+    [(edge, from, to, where the edge starts along the route)], and the route's length."""
+    offs, total = offsets(net, edges)
+    out = []
+    for k, eid in enumerate(edges):
+        e = net.getEdge(eid)
+        length = min(road_lane(e).getLength(), sidewalk(e).getLength())
+        lo, hi = max(KERB_MARGIN_M, FIRST_M - offs[k]), length - KERB_MARGIN_M
+        if hi - lo >= 1:
+            out.append((eid, lo, hi, offs[k]))
+    return out, total
+
+
+def pick(rng, places, d_min, d_max):
+    """A random point by the road between d_min and d_max metres along the route: (edge, pos, metres along)."""
+    parts = [(eid, max(lo, d_min - off), min(hi, d_max - off), off) for eid, lo, hi, off in places]
+    parts = [p for p in parts if p[2] > p[1]]
+    if not parts:
+        return None
+    x = rng.uniform(0, sum(b - a for _, a, b, _ in parts))
+    for eid, a, b, off in parts:
+        if x <= b - a or (eid, a, b, off) == parts[-1]:
+            pos = min(a + x, b)
+            return eid, pos, off + pos
+        x -= b - a
+
+
+def make_passengers(net, routes, lines, rng, per_hour):
+    """Random passengers: [(depart, line, start (edge, pos, along), destination (edge, pos, along))].
+    Each takes a random line, a random start by its road and a destination at least MIN_RIDE_M on."""
+    places = {line: roadside(net, routes[rid]) for line, rid in lines.items()}
+    out = []
+    t = rng.expovariate(per_hour / 3600)
     while t < END_S:
-        a = rng.choice(spot_ids)
-        _, later = rng.choice(trips[a])
-        b = rng.choice(later)["id"]
-        ride = [line for line in lines if a in order[line] and b in order[line] and order[line][a] < order[line][b]]
-        walk_from = sidewalk(net.getEdge(spot[a]["edge"])).getLength()
-        walk_to = sidewalk(net.getEdge(spot[b]["edge"])).getLength()
-        xml += [f'    <person id="p{n}" depart="{t:.2f}" departPos="{rng.uniform(0, walk_from):.2f}">',
-                f'        <walk edges="{spot[a]["edge"]}" busStop="{a}"/>',
-                f'        <ride busStop="{b}" lines="{" ".join(ride)}"/>',
-                f'        <walk edges="{spot[b]["edge"]}" arrivalPos="{rng.uniform(0, walk_to):.2f}"/>',
+        line = rng.choice(list(lines))
+        where, total = places[line]
+        start = pick(rng, where, 0, total - MIN_RIDE_M)
+        end = start and pick(rng, where, start[2] + MIN_RIDE_M, total)
+        if end:
+            out.append((t, line, start, end))
+            t += rng.expovariate(per_hour / 3600)
+    return out
+
+
+def write_passengers_flagdown(net, routes, lines, passengers):
+    """flagdown: each passenger waits where they are; the jeepney drops them off where they are going.
+    Their lines: every line passing their start (not in its first FIRST_M) and then their destination."""
+    index = {line: {eid: k for k, eid in enumerate(routes[rid])} for line, rid in lines.items()}
+    offs = {line: offsets(net, routes[rid])[0] for line, rid in lines.items()}
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+           "<!-- Generated by tools/make_demand.py (run.py flagdown): random passengers, each waiting by the road",
+           "     where they are for a jeepney going their way, which run.py makes stop for them and drop them off",
+           "     where they are going. The same passengers as passengers_stops.rou.xml. -->",
+           "<routes>"]
+    for n, (t, _, (a, a_pos, _), (b, b_pos, _)) in enumerate(passengers):
+        ride = [line for line, ix in index.items() if a in ix and b in ix and ix[a] < ix[b]
+                and offs[line][ix[a]] + a_pos >= FIRST_M]
+        xml += [f'    <person id="p{n}" depart="{t:.2f}" departPos="{a_pos:.2f}">',
+                f'        <ride from="{a}" to="{b}" arrivalPos="{b_pos:.2f}" lines="{" ".join(ride)}"/>',
                 "    </person>"]
-        t += rng.expovariate(per_hour / 3600)
-        n += 1
     xml.append("</routes>")
-    PASSENGERS.write_text("\n".join(xml) + "\n", encoding="utf-8")
-    return n
+    PASSENGERS_FLAGDOWN.write_text("\n".join(xml) + "\n", encoding="utf-8")
 
 
+def sidewalk_between(edges, a, b):
+    """The edges walked along a route's sidewalk from edge a to edge b, forwards or backwards."""
+    i, j = edges.index(a), edges.index(b)
+    return edges[i:j + 1] if i <= j else edges[j:i + 1][::-1]
+
+
+def write_passengers_stops(routes, lines, route_stops, passengers):
+    """stops: each passenger walks along the sidewalk to the spot of their line nearest them, rides to the
+    spot nearest their destination (one after it) and walks there. Their lines: every line stopping at both."""
+    order = {line: {s["id"]: k for k, (_, s) in enumerate(route_stops[rid])} for line, rid in lines.items()}
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+           "<!-- Generated by tools/make_demand.py (run.py stops): random passengers, each walking to the pickup",
+           "     spot nearest them, riding any jeepney going their way to the spot nearest where they are going",
+           "     and walking the rest. The same passengers as passengers_flagdown.rou.xml. -->",
+           "<routes>"]
+    for n, (t, line, (a, a_pos, a_along), (b, b_pos, b_along)) in enumerate(passengers):
+        rs = route_stops[lines[line]]
+        i = min(range(len(rs) - 1), key=lambda k: abs(rs[k][0] - a_along))
+        j = min(range(i + 1, len(rs)), key=lambda k: abs(rs[k][0] - b_along))
+        board, alight = rs[i][1], rs[j][1]
+        ride = [ln for ln, o in order.items() if board["id"] in o and alight["id"] in o and o[board["id"]] < o[alight["id"]]]
+        edges = routes[lines[line]]
+        xml += [f'    <person id="p{n}" depart="{t:.2f}" departPos="{a_pos:.2f}">',
+                f'        <walk edges="{" ".join(sidewalk_between(edges, a, board["edge"]))}" busStop="{board["id"]}"/>',
+                f'        <ride busStop="{alight["id"]}" lines="{" ".join(ride)}"/>',
+                f'        <walk edges="{" ".join(sidewalk_between(edges, alight["edge"], b))}" '
+                f'arrivalPos="{b_pos:.2f}"/>',
+                "    </person>"]
+    xml.append("</routes>")
+    PASSENGERS_STOPS.write_text("\n".join(xml) + "\n", encoding="utf-8")
+
+
+# ------------------------------------------------------------------------------ other traffic
 def road_ends(net, routes):
     """The road ends: where the jeepney lines come in and go out. Returns ({in edge: name}, {out edge: name})."""
     ins = list(dict.fromkeys(edges[0] for edges in routes.values()))
@@ -228,7 +302,7 @@ def road_ends(net, routes):
 def write_traffic(net, routes, per_hour):
     ins, outs = road_ends(net, routes)
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           f"<!-- Generated by tools/make_demand.py: a little other traffic. {per_hour} cars and motorcycles an hour",
+           f"<!-- Generated by tools/make_demand.py: a little other traffic. {per_hour:g} cars and motorcycles an hour",
            f"     come in at each road end, {MOTORCYCLE_SHARE:.0%} of them motorcycles, at random times (exponential",
            "     gaps), each going out at another road end. -->",
            "<routes>"]
@@ -259,26 +333,26 @@ def main():
     args = ap.parse_args()
 
     net = sumolib.net.readNet(str(NET))
-    text = JEEPNEYS.read_text(encoding="utf-8")
-    prolog = text[:text.index("<routes")]
-    tree = ET.ElementTree(ET.fromstring(text[len(prolog):], ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))))
-    routes = {r.get("id"): r.get("edges").split() for r in tree.getroot().iter("route")}
-    lines = {f.get("line"): f.get("route") for f in tree.getroot().iter("flow")}
+    tree, _, routes, lines = load_jeepneys()
 
     spots = place_spots(net, routes)
     route_stops = stops_of(net, routes, spots)
     served_by = {s["id"]: [line for line, rid in lines.items() if any(t is s for _, t in route_stops[rid])]
                  for s in spots}
     write_spots(spots, served_by)
-    write_jeepneys(tree, prolog, route_stops)
-    n = write_passengers(net, lines, route_stops, random.Random(args.seed), args.passengers)
+    write_jeepneys_stops(tree, route_stops)
+
+    passengers = make_passengers(net, routes, lines, random.Random(args.seed), args.passengers)
+    write_passengers_flagdown(net, routes, lines, passengers)
+    write_passengers_stops(routes, lines, route_stops, passengers)
     ends, flows = write_traffic(net, routes, args.vehicles)
 
     print(f"Wrote {STOPS.relative_to(HERE)}: {len(spots)} pickup spots")
     for line, rid in lines.items():
         print(f"  {line:12s} stops at {len(route_stops[rid])} spots")
-    print(f"Wrote {JEEPNEYS.relative_to(HERE)}: the same lines, with on-demand stops")
-    print(f"Wrote {PASSENGERS.relative_to(HERE)}: {n} passengers")
+    print(f"Wrote {JEEPNEYS_STOPS.relative_to(HERE)}: the jeepney lines with on-demand stops at the spots")
+    print(f"Wrote {PASSENGERS_STOPS.relative_to(HERE)} and {PASSENGERS_FLAGDOWN.relative_to(HERE)}: "
+          f"{len(passengers)} passengers")
     print(f"Wrote {TRAFFIC.relative_to(HERE)}: {flows} flows from {len(ends)} road ends ({', '.join(ends.values())})")
 
 

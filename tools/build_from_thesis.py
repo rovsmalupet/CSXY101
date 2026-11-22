@@ -22,8 +22,8 @@ bayan.net.xml and generated/ (python build.py there). Run from anywhere:
 
     python tools/build_from_thesis.py --thesis ../PASADA-abm-starosa-bayan/starosa_bayan
 
-Then run tools/make_demand.py: the simulation also loads the pickup spots, passengers and other traffic
-it writes, and it puts the jeepneys' stops back into demand/jeepneys.rou.xml.
+Then run tools/make_demand.py: it makes the other traffic, the passengers and the pickup spots (from the
+network and jeepney lines written here) that run.py loads.
 """
 
 import argparse
@@ -287,8 +287,9 @@ def main():
 <configuration>
     <input>
         <net-file value="network/santarosa_3brgy.net.xml"/>
-        <route-files value="demand/jeepneys.rou.xml,demand/traffic.rou.xml,demand/passengers.rou.xml"/>
-        <additional-files value="network/barangays.poly.xml,network/jeepney_stops.add.xml"/>
+        <!-- what both ways share: python run.py stops / flagdown adds its passengers (and stops) -->
+        <route-files value="demand/jeepneys.rou.xml,demand/traffic.rou.xml"/>
+        <additional-files value="network/barangays.poly.xml"/>
     </input>
     <time>
         <begin value="0"/>
