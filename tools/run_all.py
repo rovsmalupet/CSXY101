@@ -8,9 +8,8 @@ numbers for finding the optimal setup into one CSV.
 
 Each run's output/ is copied to results/<label>/<behaviour>_seed<N>/ (label: "whole_day" or the time
 window, e.g. "0700-0900"). A run already there is skipped, so if it stops (or you close it) just run the
-same command again and it goes on where it stopped. --jobs N runs N simulations at once (default 4),
-each in its own folder under output/runs/. After each run, results/<label>/optimal_check.csv
-is written again with every finished run: one row each.
+same command again and it goes on where it stopped. After each run, results/<label>/optimal_check.csv
+is written again with every finished run in that folder (from this or earlier commands): one row each.
 """
 
 import argparse
@@ -90,19 +89,10 @@ def main():
             dest = folder / name
             if dest.exists():
                 shutil.rmtree(dest)
-            shutil.copytree(out, dest)
-            shutil.rmtree(out, ignore_errors=True)
-        return name, code
-
-    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        for job in as_completed([pool.submit(one, seed, s) for seed, s in todo]):
-            name, code = job.result()
-            print(f"[{time.time() - started:.0f} s] {name}: " + ("done" if code == 0 else
-                  f"FAILED (exit code {code}), see output/runs/{name}/run_all.log"), flush=True)
-
-    rows = [row(json.loads((folder / name_of(seed, s) / "summary.json").read_text(encoding="utf-8")), seed)
-            for seed, s in runs if (folder / name_of(seed, s) / "summary.json").exists()]
-    if rows:
+            shutil.copytree(HERE / "output", dest)
+        else:
+            print(f"[{n}/{len(runs)}] {name}: already done, skipped", flush=True)
+        rows.append(row(json.loads((dest / "summary.json").read_text(encoding="utf-8")), seed))
         with open(folder / "optimal_check.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
