@@ -1,33 +1,38 @@
 """Build this project's SUMO files from the thesis's starosa_bayan network (PASADA-abm).
 
-Keeps only the roads the thesis's jeepney lines drive, and only inside three barangays of
-Santa Rosa, Laguna: Macabling, Pooc (Pook) and Balibago. Roads are cut where they leave the three
-barangays. A road counts as inside when it is within EDGE_TOLERANCE_M of them: National Highway 1
-runs along the Macabling-Labas boundary, crossing it back and forth by a few metres, and would
-otherwise fall apart into short pieces. Both directions of a road are kept.
+Keeps only the roads the thesis's jeepney lines drive in barangay Tagapo of Santa Rosa, Laguna:
+National Highway 1 and Rizal Boulevard. Each road goes on ROAD_PAST_M past Tagapo's boundary and is
+cut there: a road counts as inside when it is within ROAD_PAST_M of Tagapo. That takes in the
+junction just north of Tagapo where the Rizal Boulevard lines turn off National Highway 1. Both
+directions of a road are kept.
+
+The outline of SM City Santa Rosa (LANDMARK), which is in Tagapo, is drawn in sumo-gui with the
+barangay; it comes from the thesis's bayan.osm.
 
 The jeepneys are the thesis's: the same vehicle type (make_vtypes.py), the same lines in both
-directions (make_routes.py, settings.JEEPNEY_LINES), cut to the part inside the three barangays, and
-one jeepney per line every HEADWAY_S, entering already moving, as the thesis's do.
+directions (make_routes.py, settings.JEEPNEY_LINES), cut to the part inside the area, and one
+jeepney per line every HEADWAY_S, entering already moving, as the thesis's do. Lines that drive the
+same route here take turns, so their jeepneys do not come in side by side.
 
 Writes (relative to this project folder):
-    network/santarosa_3brgy.net.xml   the roads
-    network/barangays.poly.xml        the three barangay outlines, for sumo-gui
-    demand/jeepneys.rou.xml           the jeepney type, lines and flows
-    data/barangays.geojson            the three barangay boundaries (lon/lat)
+    network/tagapo.net.xml            the roads
+    network/barangays.poly.xml        the outlines of Tagapo and SM City Santa Rosa, for sumo-gui
+    demand/jeepneys.rou.xml           the jeepney type, lines and every jeepney of the day
+    data/barangays.geojson            Tagapo's boundary (lon/lat)
     jeepney.sumocfg                   the simulation
 
 Needs SUMO (netconvert on PATH or SUMO_HOME set), shapely and pyproj. The thesis folder must have
-bayan.net.xml and generated/ (python build.py there). Run from anywhere:
+bayan.net.xml, bayan.osm and generated/ (python build.py there). Run from anywhere:
 
     python tools/build_from_thesis.py --thesis ../PASADA-abm-starosa-bayan/starosa_bayan
 
-Then run tools/make_demand.py: it makes the other traffic, the passengers and the pickup spots (from the
-network and jeepney lines written here) that run.py loads.
+Then run tools/make_demand.py: it makes the passengers (from the network and jeepneys written here)
+that run.py loads.
 """
 
 import argparse
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -38,21 +43,21 @@ from pathlib import Path
 import numpy as np
 import shapely
 from pyproj import Transformer
-from shapely.geometry import LineString, Point, shape
+from shapely.geometry import LineString, Point, Polygon, shape
 from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent.parent
 BARANGAYS = {                      # adm4_pcode in the thesis's santa_rosa_barangays.geojson
-    "PH0403428009": "Macabling",
-    "PH0403428016": "Pooc",        # "Pook" in the boundary file
-    "PH0403428002": "Balibago",
+    "PH0403428023": "Tagapo",
 }
-COLORS = {"Macabling": "0.85,0.35,0.35", "Pooc": "0.30,0.60,0.90", "Balibago": "0.35,0.75,0.35"}
-EDGE_TOLERANCE_M = 10.0            # a road this close to the three barangays counts as inside
+COLORS = {"Tagapo": "0.85,0.35,0.35"}
+ROAD_PAST_M = 200.0                # roads go on this far past Tagapo: a road this close to it counts as inside
+LANDMARK = "SM City Santa Rosa"    # in Tagapo, on National Highway 1: drawn in sumo-gui
+LANDMARK_WAY = "90546125"          # its outline: this way of the thesis's bayan.osm (OpenStreetMap)
 MIN_PIECE_M = 1.0                  # shorter bits of a cut road are dropped
 HEADWAY_S = 300                    # one jeepney per line every 5 min (thesis: JEEPNEY_HEADWAY_S)
 END_S = 86400                      # a whole day
-NET = HERE / "network" / "santarosa_3brgy.net.xml"
+NET = HERE / "network" / "tagapo.net.xml"
 POLY = HERE / "network" / "barangays.poly.xml"
 ROUTES = HERE / "demand" / "jeepneys.rou.xml"
 GEOJSON = HERE / "data" / "barangays.geojson"
@@ -92,12 +97,34 @@ def fmt(coords):
     return " ".join(f"{x:.2f},{y:.2f}" for x, y in coords)
 
 
+def osm_outline(osm, way_id):
+    """The outline of an OpenStreetMap way, as [(lon, lat)]. Nodes come before ways in the file."""
+    refs = None
+    for _, el in ET.iterparse(osm):
+        if el.tag == "way" and el.get("id") == way_id:
+            refs = [nd.get("ref") for nd in el.iter("nd")]
+            break
+        if el.tag in ("node", "way"):
+            el.clear()
+    if not refs:
+        raise SystemExit(f"No way {way_id} ({LANDMARK}) in {osm}")
+    want, where = set(refs), {}
+    for _, el in ET.iterparse(osm):
+        if el.tag == "node":
+            if el.get("id") in want:
+                where[el.get("id")] = (float(el.get("lon")), float(el.get("lat")))
+            el.clear()
+        elif el.tag == "way":
+            break
+    return [where[r] for r in refs]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--thesis", required=True, help="the thesis's starosa_bayan folder")
     args = ap.parse_args()
     thesis = Path(args.thesis).resolve()
-    for need in ("bayan.net.xml", "generated/jeepney_routes.json", "generated/vtypes.add.xml",
+    for need in ("bayan.net.xml", "bayan.osm", "generated/jeepney_routes.json", "generated/vtypes.add.xml",
                  "data/santa_rosa_barangays.geojson"):
         if not (thesis / need).is_file():
             raise SystemExit(f"Missing {thesis / need} (run python build.py in the thesis folder)")
@@ -120,7 +147,7 @@ def main():
                 return np.column_stack([x + ox, y + oy])
             return shapely.transform(geom, convert)
 
-        # 2. the three barangays
+        # 2. the area: Tagapo and ROAD_PAST_M around it
         gj = json.loads((thesis / "data" / "santa_rosa_barangays.geojson").read_text(encoding="utf-8"))
         features = [f for f in gj["features"] if f["properties"].get("adm4_pcode") in BARANGAYS]
         if len(features) != len(BARANGAYS):
@@ -129,7 +156,7 @@ def main():
         GEOJSON.write_text(json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False),
                            encoding="utf-8")
         polys = {BARANGAYS[f["properties"]["adm4_pcode"]]: to_xy(shape(f["geometry"])) for f in features}
-        area = unary_union(list(polys.values())).buffer(EDGE_TOLERANCE_M)
+        area = unary_union(list(polys.values())).buffer(ROAD_PAST_M)
 
         # 3. the jeepney roads: every edge a thesis line drives, and the other direction of it
         lines = json.loads((thesis / "generated" / "jeepney_routes.json").read_text(encoding="utf-8"))
@@ -144,6 +171,10 @@ def main():
                 return LineString([tuple(map(float, p.split(",")[:2])) for p in s.split()])
             a, b = nodes[e.get("from")], nodes[e.get("to")]
             return LineString([(float(a.get("x")), float(a.get("y"))), (float(b.get("x")), float(b.get("y")))])
+
+        outline = osm_outline(thesis / "bayan.osm", LANDMARK_WAY)
+        if not any(to_xy(Polygon(outline)).intersects(p) for p in polys.values()):
+            raise SystemExit(f"{LANDMARK} is not in {', '.join(BARANGAYS.values())}")
 
         # 4. cut them where they leave the area; a cut gets a new node, shared by both directions
         cut_nodes = []                                       # [(id, x, y)]
@@ -231,7 +262,7 @@ def main():
         shutil.rmtree(tmp, ignore_errors=True)
 
     # 6. the jeepney lines on the cut network: each line's edges that are kept, in order, split where
-    # consecutive edges do not join (a line that leaves the three barangays and comes back)
+    # consecutive edges do not join (a line that leaves the area and comes back)
     import sumolib
     net = sumolib.net.readNet(str(NET))
 
@@ -249,24 +280,33 @@ def main():
             else:
                 runs.append([eid])
         runs = [run for run in runs if sum(net.getEdge(e).getLength() for e in run) >= 100]
-        for k, run in enumerate(runs):
-            routes[name if len(runs) == 1 else f"{name}_{k + 1}"] = (r["highway"], run)
+        for k, run in enumerate(runs):                     # the roads it drives in the area, in order
+            road = " + ".join(dict.fromkeys(net.getEdge(e).getName() for e in run if net.getEdge(e).getName()))
+            routes[name if len(runs) == 1 else f"{name}_{k + 1}"] = (road, run)
 
     vtype = next(v for v in ET.parse(thesis / "generated" / "vtypes.add.xml").getroot().iter("vType")
                  if v.get("id") == "jeepney")
     ROUTES.parent.mkdir(exist_ok=True)
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           "<!-- Generated by tools/build_from_thesis.py: the thesis's jeepney type and lines, cut to Macabling,",
-           f"     Pooc and Balibago. One jeepney per line every {HEADWAY_S} s, entering at full speed. -->",
+           "<!-- Generated by tools/build_from_thesis.py: the thesis's jeepney type and lines, cut to Tagapo and",
+           f"     {ROAD_PAST_M:.0f} m around it. One jeepney per line every {HEADWAY_S} s, entering at full speed; lines",
+           "     with the same route here take turns. Each jeepney is its own vehicle, named as a flow would name it,",
+           "     so passengers can be aboard it when it comes in (tools/make_demand.py). -->",
            "<routes>",
            "    " + ET.tostring(vtype, encoding="unicode").strip()]
     for name, (road, run) in routes.items():
         km = sum(net.getEdge(e).getLength() for e in run) / 1000
         xml.append(f'    <!-- {name}: {road}, {km:.2f} km -->')
         xml.append(f'    <route id="r_{name}" edges="{" ".join(run)}"/>')
-    for name in routes:
-        xml.append(f'    <flow id="{name}" type="jeepney" route="r_{name}" line="{name}" begin="0" end="{END_S}" '
-                   f'period="{HEADWAY_S}" departLane="best" departSpeed="max"/>')
+    # lines with the same route here (RIZ-FRS and RIZ-N1 part outside the area) take turns: evenly spaced
+    same = {}
+    for name, (_, run) in routes.items():
+        same.setdefault(tuple(run), []).append(name)
+    offset = {name: k * HEADWAY_S / len(names) for names in same.values() for k, name in enumerate(names)}
+    departures = sorted((k * HEADWAY_S + offset[name], name, k) for name in routes
+                        for k in range(math.ceil((END_S - offset[name]) / HEADWAY_S)))
+    xml += [f'    <vehicle id="{name}.{k}" type="jeepney" route="r_{name}" line="{name}" depart="{t:g}" '
+            'departLane="best" departSpeed="max"/>' for t, name, k in departures]
     xml.append("</routes>")
     ROUTES.write_text("\n".join(xml) + "\n", encoding="utf-8")
 
@@ -279,6 +319,9 @@ def main():
             ring = " ".join(f"{x:.6f},{y:.6f}" for x, y in p.exterior.coords)
             poly.append(f'    <poly id="{name}{"_" + str(k) if k else ""}" type="barangay {name}" color="{COLORS[name]}" '
                         f'fill="0" lineWidth="3" layer="-1" geo="1" shape="{ring}"/>')
+    ring = " ".join(f"{x:.6f},{y:.6f}" for x, y in outline)
+    poly.append(f'    <poly id="{LANDMARK.replace(" ", "_")}" type="{LANDMARK}" color="0.25,0.45,0.95,0.55" fill="1" '
+                f'layer="-2" geo="1" shape="{ring}"/>')
     poly.append("</additional>")
     POLY.write_text("\n".join(poly) + "\n", encoding="utf-8")
 
@@ -286,9 +329,9 @@ def main():
 <!-- Generated by tools/build_from_thesis.py. sumo-gui -c jeepney.sumocfg -->
 <configuration>
     <input>
-        <net-file value="network/santarosa_3brgy.net.xml"/>
-        <!-- what both ways share: python run.py stops / flagdown adds its passengers (and stops) -->
-        <route-files value="demand/jeepneys.rou.xml,demand/traffic.rou.xml"/>
+        <net-file value="network/tagapo.net.xml"/>
+        <!-- only the jeepneys: python run.py adds the passengers and makes the jeepneys stop for them -->
+        <route-files value="demand/jeepneys.rou.xml"/>
         <additional-files value="network/barangays.poly.xml"/>
     </input>
     <time>
@@ -317,6 +360,7 @@ def main():
     print(f"\nWrote {NET.relative_to(HERE)}: {len(kept)} edges, {len(cut_nodes)} cut points, "
           f"{len(tls)} traffic lights")
     print("  " + ", ".join(f"{n} {m / 1000:.2f} km" for n, m in sorted(per.items(), key=lambda x: -x[1])))
+    print(f"  roads kept to {ROAD_PAST_M:.0f} m past {', '.join(BARANGAYS.values())}; {LANDMARK} drawn")
     print(f"Wrote {ROUTES.relative_to(HERE)}: {len(routes)} lines")
     for name, (road, run) in routes.items():
         print(f"  {name:12s} {road}: {sum(net.getEdge(e).getLength() for e in run) / 1000:.2f} km, {len(run)} edges")
