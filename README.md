@@ -115,6 +115,28 @@ Each passenger and rider has a `<param key="destination">` (the location's id an
 - Jeepneys stop nowhere else. A stop lasts at least 15 s (the thesis's), plus 2 s for each passenger getting on.
 - Unlike the thesis's controller, a passenger takes any line going their way, not only one chosen line: the RIZ-FRS and RIZ-N1 lines share their route here. There is no event log beyond SUMO's outputs.
 
+## How jeepneys stop: designated stops (`--spacing`)
+
+```bash
+python run.py --spacing 300           # designated stops every 300 m instead of flag-down
+```
+
+The other behaviour to compare with flag-down. Jeepneys stop only at designated stops, and only when
+someone is waiting there or getting off there (otherwise they drive past the stop).
+
+- **The stops** (`tools/make_stops.py`): on each route, one every *spacing* metres, spread evenly over
+  the stretch where a jeepney can stop (the same rules as flag-down: not in a route's first or last piece
+  of road, not within 10 m of a junction, not before the Rizal Boulevard turn). A route shorter than the
+  spacing gets one stop, in its middle. Lines on the same roads share their stops. They are drawn in sumo-gui.
+- **The same people** as flag-down (same homes, destinations and times). Only where they get on and off changes:
+  - going out of the area: they walk to the stop nearest their door,
+  - going to a place in Tagapo: they take the two stops (on, then off further along) with the shortest walk
+    in all. If there is no such pair, or walking straight there is no longer, they walk the whole way,
+  - riders get off at the stop nearest where they go and walk the rest.
+- Passengers flag a jeepney only once they are at their stop, not while walking. The rest is the same
+  flag-down controller: nearest jeepney within 200 m with a free seat, 15 s per stop plus 2 s per passenger.
+- `run.py --spacing N` makes the files the first time (`demand/stops_N/`), or run `python tools/make_stops.py --spacing N`.
+
 ## Results
 
 At the end of a run, `run.py` prints a table and writes it to `output/summary.json`:
@@ -192,7 +214,7 @@ trucks), with the GEH statistic. GEH under 5 is a good match; the thesis aims fo
 
 | File | What it is |
 |---|---|
-| `run.py` | Runs the simulation, with the flag-down controller |
+| `run.py` | Runs the simulation, with the flag-down controller (or designated stops, `--spacing`) |
 | `jeepney.sumocfg` | The roads, traffic lights and jeepneys, one whole day, sublanes of 0.4 m |
 | `network/tagapo.net.xml` | The roads |
 | `network/signals.add.xml` | The traffic lights: fixed-time around SM (30 s red, 30 s green), else vehicle-actuated |
@@ -207,6 +229,7 @@ trucks), with the GEH statistic. GEH under 5 is a good match; the thesis aims fo
 | `data/barangays.geojson` | Tagapo's boundary (longitude, latitude) |
 | `tools/build_from_thesis.py` | How the roads and jeepneys were made (below) |
 | `tools/make_demand.py` | How the passengers and the other traffic were made (below) |
+| `tools/make_stops.py` | The designated stops for `--spacing`, and the same passengers and riders using them (`demand/stops_N/`) |
 
 ## How it was made
 

@@ -59,6 +59,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
 from make_demand import (JEEPNEYS, LOADED, NET, PASSENGERS, STOP_S, TRAFFIC, kerb, load_counts,  # noqa: E402
                          road_lane, site_edges)
+import make_stops  # noqa: E402
 
 CONFIG = HERE / "jeepney.sumocfg"
 POLY = HERE / "network" / "barangays.poly.xml"
@@ -87,8 +88,9 @@ def clock(t):
 class FlagDown:
     """Makes jeepneys stop for the passengers who flag them down (rules in the module docstring)."""
 
-    def __init__(self, net, log):
+    def __init__(self, net, log, passengers=PASSENGERS, loaded=LOADED, stops=False):
         self.log = log
+        self.stops = stops                           # designated stops: passengers only flag from their stop
         self.reach = 10.0                            # SUMO boards within ride.stop-tolerance: set once running
         routes, line_route = {}, {}
         for el in ET.parse(JEEPNEYS).getroot():
@@ -113,8 +115,10 @@ class FlagDown:
 
         self.spot = spot
         self.passengers = {}                         # person -> {lines, board, alight (None: out of the area)}
-        for p in ET.parse(PASSENGERS).getroot().iter("person"):
+        for p in ET.parse(passengers).getroot().iter("person"):
             walk, ride = p.find("walk"), p.find("ride")
+            if ride is None:                         # designated stops: walks the whole way
+                continue
             out = len(p.findall("walk")) == 1        # no walk after the ride: going out of the area
             self.passengers[p.get("id")] = {"lines": set(ride.get("lines").split()),
                                             "board": spot(ride.get("from"), float(walk.get("arrivalPos"))),
@@ -122,7 +126,7 @@ class FlagDown:
         self.riders = {}                             # jeepney -> the riders it comes in with
         self.rider_stop = {}                         # rider -> where they get off (None: riding out of the area)
         last = {edges[-1] for edges in self.route.values()}
-        for p in ET.parse(LOADED).getroot().iter("person"):
+        for p in ET.parse(loaded).getroot().iter("person"):
             ride = p.find("ride")
             self.riders.setdefault(ride.get("lines"), []).append(p.get("id"))
             self.rider_stop[p.get("id")] = (None if ride.get("to") in last
@@ -249,6 +253,8 @@ class FlagDown:
                 del self.walking[p]                  # at their roadside spot
                 self.waiting[p] = None
                 continue
+            if self.stops:
+                continue                             # designated stops: no flagging on the way
             c = self.passengers[p]
             spot = self.walking_spot(p, c)
             if spot and self.flag(p, c, spot, promised, t, walking=True):
@@ -362,23 +368,32 @@ def write_loops(net, sites):
     (OUTPUT / "counts.add.xml").write_text("\n".join(xml) + "\n", encoding="utf-8")
 
 
-def run(gui, end, log, traffic, sumo_args, begin=0):
+def run(gui, end, log, traffic, sumo_args, begin=0, spacing=None):
     OUTPUT.mkdir(exist_ok=True)
+    passengers, loaded, extra = PASSENGERS, LOADED, []
+    if spacing:                                      # designated stops every `spacing` m
+        folder = make_stops.stops_dir(spacing)
+        if not all((folder / f).exists() for f in ("passengers.rou.xml", "jeepneys_loaded.rou.xml",
+                                                    "jeepney_stops.add.xml")):
+            make_stops.main(spacing)
+        passengers, loaded = folder / "passengers.rou.xml", folder / "jeepneys_loaded.rou.xml"
+        extra = [folder / "jeepney_stops.add.xml"]
     net = sumolib.net.readNet(str(NET))
     sites = load_counts()
     write_loops(net, sites)
-    routes = [LOADED, PASSENGERS] + ([TRAFFIC] if traffic else [])
+    routes = [loaded, passengers] + ([TRAFFIC] if traffic else [])
     cmd = [sumolib.checkBinary("sumo-gui" if gui else "sumo"), "-c", str(CONFIG),
            "--route-files", ",".join(str(f) for f in routes),
-           "--additional-files", ",".join(str(f) for f in (POLY, SIGNALS, OUTPUT / "counts.add.xml")),
+           "--additional-files", ",".join(str(f) for f in [POLY, SIGNALS, OUTPUT / "counts.add.xml"] + extra),
            "--begin", str(begin), "--end", str(end), "--no-step-log",
            "--tripinfo-output", str(OUTPUT / "tripinfo.xml"), "--stop-output", str(OUTPUT / "stops.xml"),
            "--statistic-output", str(OUTPUT / "statistics.xml"), *sumo_args]
     if gui:
         (OUTPUT / "gui-settings.xml").write_text(GUI_SETTINGS, encoding="utf-8")
         cmd += ["--gui-settings-file", str(OUTPUT / "gui-settings.xml")]
-    controller = FlagDown(net, log)
-    print(f"Starting {'sumo-gui' if gui else 'SUMO'}, {clock(begin)} until {clock(end)}"
+    controller = FlagDown(net, log, passengers, loaded, stops=bool(spacing))
+    behaviour = f"designated stops every {spacing:g} m" if spacing else "flag-down"
+    print(f"Starting {'sumo-gui' if gui else 'SUMO'} ({behaviour}), {clock(begin)} until {clock(end)}"
           f"{', with the counted traffic' if traffic else ', without other traffic'}. "
           "SUMO's messages go to output/sumo.log", flush=True)
     started = time.time()
@@ -412,7 +427,8 @@ def run(gui, end, log, traffic, sumo_args, begin=0):
         raise SystemExit(f"Could not read SUMO's outputs in output/ ({e}): see output/sumo.log")
     log_text = (OUTPUT / "sumo.log").read_text(encoding="utf-8", errors="replace")
     summary.update(sumo_warnings=log_text.count("Warning:"), ended=clock(t) if t is not None else "closed early",
-                   run_time_s=round(time.time() - started), traffic=traffic)
+                   run_time_s=round(time.time() - started), traffic=traffic, behaviour=behaviour,
+                   spacing_m=spacing)
     (OUTPUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
 
@@ -421,11 +437,30 @@ def mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
+def walked_m(stages):
+    """Metres walked in these stages. A walk cut short by a flag-down (removeStage) still reports its whole
+    planned routeLength in tripinfo.xml, so each walk counts at most its duration times its walking speed."""
+    return sum(min(float(s.get("routeLength")), float(s.get("duration")) * float(s.get("maxSpeed")))
+               for s in stages if s.tag == "walk")
+
+
+def vehicle_stats(trips):
+    """Trips, mean travel time (min) and mean speed (km/h, each trip's length over its time) of finished trips."""
+    trips = [(float(v.get("duration")), float(v.get("routeLength"))) for v in trips if float(v.get("duration")) > 0]
+    return {
+        "trips": len(trips),
+        "travel_time_min": round(mean([d for d, _ in trips]) / 60, 2) if trips else None,
+        "speed_kmh": round(mean([3.6 * m / d for d, m in trips]), 2) if trips else None,
+    }
+
+
 def summarise(controller):
     """The numbers of a run, from SUMO's outputs and the controller's counts."""
     walk_to, wait, ride, walk_from, door, out_trip = [], [], [], [], [], []
+    walk_to_m, walk_from_m, walk_total_m, rider_walk_from_m, walk_only_m = [], [], [], [], []
     rider_off, rider_out = 0, 0
     jeepneys, other = [], []
+    by_type = defaultdict(list)
     tree = ET.parse(OUTPUT / "tripinfo.xml").getroot()
     for p in tree.iter("personinfo"):
         stages = list(p)
@@ -434,25 +469,51 @@ def summarise(controller):
                 rider_out += 1
             else:
                 rider_off += 1
+                k = next(i for i, s in enumerate(stages) if s.tag == "ride")
+                if k + 1 < len(stages):
+                    rider_walk_from_m.append(walked_m(stages[k + 1:]))
+            continue
+        if not any(s.tag == "ride" for s in stages):           # designated stops: walked the whole way
+            walk_only_m.append(walked_m(stages))
             continue
         k = next(i for i, s in enumerate(stages) if s.tag == "ride")
         walk_to.append(sum(float(s.get("duration")) for s in stages[:k] if s.tag == "walk"))
+        walk_to_m.append(walked_m(stages[:k]))
         wait.append(float(stages[k].get("waitingTime")))
         ride.append(float(stages[k].get("duration")))
         if k + 1 < len(stages):                                    # got off inside and walked on
             walk_from.append(sum(float(s.get("duration")) for s in stages[k + 1:] if s.tag == "walk"))
+            walk_from_m.append(walked_m(stages[k + 1:]))
+            walk_total_m.append(walk_to_m[-1] + walk_from_m[-1])
             door.append(float(p.get("duration")))
         else:
             out_trip.append(float(p.get("duration")))
     for v in tree.iter("tripinfo"):
         (jeepneys if v.get("vType") == "jeepney" else other).append((float(v.get("duration")), float(v.get("timeLoss"))))
+        by_type[v.get("vType")].append(v)
     made = [float(s.get("ended")) - float(s.get("started")) for s in ET.parse(OUTPUT / "stops.xml").getroot().iter("stopinfo")
             if s.get("type") == "jeepney"]
     stats = ET.parse(OUTPUT / "statistics.xml").getroot()
     safety, teleports = stats.find("safety"), stats.find("teleports")
     minutes = lambda xs: round(mean(xs) / 60, 2) if xs else None     # noqa: E731
     n = controller.count
+    metres = lambda xs: round(mean(xs), 1) if xs else None          # noqa: E731
     return {
+        # The basis for comparing stop behaviours and spacings:
+        # traffic (speed and travel time of private vehicles and jeepneys) and commuters (walking and waiting).
+        "optimal_check": {
+            "private_cars": vehicle_stats(by_type["car"]),
+            "motorcycles": vehicle_stats(by_type["motorcycle"]),
+            "private_vehicles": vehicle_stats(by_type["car"] + by_type["motorcycle"]),
+            "jeepneys": vehicle_stats(by_type["jeepney"]),
+            "passenger_walk_to_the_road_m": metres(walk_to_m),
+            "passenger_walk_from_the_jeepney_m": metres(walk_from_m),
+            "passenger_walk_total_m": metres(walk_total_m),
+            "rider_walk_from_the_jeepney_m": metres(rider_walk_from_m),
+            "passenger_wait_min": minutes(wait),
+            "walked_the_whole_way": len(walk_only_m),
+            "walked_the_whole_way_m": metres(walk_only_m),
+        },
         "passengers": {
             "appeared": n["passengers appeared"],
             "got_off_inside": len(door),
@@ -566,6 +627,38 @@ ROWS = [
     ("SUMO warnings (in sumo.log)", None, "sumo_warnings"),
 ]
 
+OPTIMAL_ROWS = [
+    ("Traffic", None),
+    ("  private cars: speed (mean, km/h)", ("private_cars", "speed_kmh")),
+    ("  private cars: travel time (mean, min)", ("private_cars", "travel_time_min")),
+    ("  motorcycles: speed (mean, km/h)", ("motorcycles", "speed_kmh")),
+    ("  motorcycles: travel time (mean, min)", ("motorcycles", "travel_time_min")),
+    ("  cars + motorcycles: speed (mean, km/h)", ("private_vehicles", "speed_kmh")),
+    ("  cars + motorcycles: travel time (mean, min)", ("private_vehicles", "travel_time_min")),
+    ("  jeepneys: speed (mean, km/h)", ("jeepneys", "speed_kmh")),
+    ("  jeepneys: travel time (mean, min)", ("jeepneys", "travel_time_min")),
+    ("Commuters", None),
+    ("  passengers: walk to the jeepney (mean, m)", "passenger_walk_to_the_road_m"),
+    ("  passengers: walk from the jeepney (mean, m)", "passenger_walk_from_the_jeepney_m"),
+    ("  passengers: walk in all (mean, m)", "passenger_walk_total_m"),
+    ("  riders: walk from the jeepney (mean, m)", "rider_walk_from_the_jeepney_m"),
+    ("  passengers: wait (mean, min)", "passenger_wait_min"),
+    ("  walked the whole way, no stop near (people)", "walked_the_whole_way"),
+    ("  walked the whole way (mean, m)", "walked_the_whole_way_m"),
+]
+
+
+def optimal_table(summary):
+    check = summary.get("optimal_check") or {}
+    width = max(len(label) for label, _ in OPTIMAL_ROWS) + 2
+    print(f"\nFor finding the optimal setup ({summary.get('behaviour', 'flag-down')})")
+    for label, key in OPTIMAL_ROWS:
+        if key is None:
+            print(label)
+            continue
+        v = (check.get(key[0]) or {}).get(key[1]) if isinstance(key, tuple) else check.get(key)
+        print(f"{label:<{width}}{'-' if v is None else v:>10}")
+
 
 def table(summary):
     width = max(len(label) for label, *_ in ROWS) + 2
@@ -573,6 +666,7 @@ def table(summary):
     for label, group, key in ROWS:
         v = (summary.get(group) or {}).get(key) if group else summary.get(key)
         print(f"{label:<{width}}{'-' if v is None else v:>10}")
+    optimal_table(summary)
     counts = summary.get("counts")
     if counts and counts["cells"]:
         print(f"{'Traffic counts with GEH < 5':<{width}}{counts['geh_below_5']:>7} of {counts['cells']}")
@@ -594,10 +688,12 @@ def main():
     ap.add_argument("--end", type=seconds, default=86400, help="stop at this time, e.g. 9:30 or 34200 (default 24:00)")
     ap.add_argument("--log", action="store_true", help="print every flag-down, boarding and drop-off")
     ap.add_argument("--no-traffic", action="store_true", help="without the counted cars, motorcycles, buses and trucks")
+    ap.add_argument("--spacing", type=float, default=None,
+                    help="designated stops every this many metres (e.g. 300) instead of flag-down")
     args, sumo_args = ap.parse_known_args()
     if args.end <= args.begin:
         ap.error("--end must be after --begin")
-    table(run(not args.nogui, args.end, args.log, not args.no_traffic, sumo_args, args.begin))
+    table(run(not args.nogui, args.end, args.log, not args.no_traffic, sumo_args, args.begin, args.spacing))
 
 
 if __name__ == "__main__":
