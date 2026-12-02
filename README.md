@@ -19,8 +19,8 @@ python run.py               # opens sumo-gui, press play
 python run.py --nogui       # no window: prints the results at the end
 ```
 
-- The simulation runs a whole day, from midnight. The night is quiet, with no buses or trucks before 05:00. To watch the busy part, start later: `--begin 7:00`. The roads start empty and fill up in a few minutes.
-- `--end 9:30` (or seconds, `--end 34200`) stops early.
+- The simulation runs the morning rush, 07:00 to 10:00. The roads start empty and fill up in a few minutes. For the whole day: `--begin 0:00 --end 24:00`.
+- `--begin 6:30` starts at another time; `--end 9:30` (or seconds, `--end 34200`) stops at another.
 - `--log` prints every flag-down, boarding and drop-off.
 - `--no-traffic` leaves out the other traffic (much faster).
 - In sumo-gui, vehicles are drawn twice their size and passengers four times, so you can see them. Jeepneys are yellow, passengers light blue, motorcycles cyan, cars grey, buses blue and trucks brown.
@@ -83,7 +83,7 @@ where they go are the thesis's data:
 - **Activity locations:** the thesis's OpenStreetMap places inside Tagapo, 232 of them: 114 shops, 50 food, 26 recreation, 10 workplaces, 10 services, 6 healthcare, 5 schools, 5 markets, 2 malls, 2 terminals and 2 places of worship (`data/activity_locations.csv`).
 - The map only has the jeepney roads, so each home and each place belongs to its nearest jeepney road (National Highway 1 or Rizal Boulevard), both directions. People live 365 m from it on average; 28% over 500 m (Tagapo's west side). The places are 127 m from it on average.
 
-**On the street:** 240 an hour on average (one every 15 s), all day: 5,841 in a day.
+**On the street:** 30% of Tagapo's 48,283 people (Meta 2020) in a day, so about 600 an hour (one every 6 s), all day (`POPULATION_SHARE` in `tools/make_demand.py`).
 
 - Each appears at a random time. Their home is a random cell of the grid, drawn by its people, so busier cells send more passengers. They appear by the jeepney road nearest their home, on the side going their way (their door).
 - They walk along the sidewalk to the nearest roadside spot: 10 m in from either end of a piece of road, as if where their street meets the main road. There are 38 to 44 such spots along each line.
@@ -147,7 +147,7 @@ At the end of a run, `run.py` prints a table and writes it to `output/summary.js
 - **Flag-downs:** how many, how many while walking, and how often a flagged or full jeepney drove past.
 - **Collisions, teleports and SUMO warnings.**
 
-The number of passengers (240 an hour) and the riders' load (60–100%) are stand-ins, not counted, so these are not calibrated results.
+The number of passengers (30% of the population a day) and the riders' load (60–100%) are stand-ins, not counted, so these are not calibrated results.
 
 ## Seeds: the same result every run
 

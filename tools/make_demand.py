@@ -2,7 +2,8 @@
 the counted traffic.
 
 As in the thesis (PASADA starosa_bayan: convert_demand.py, make_background.py):
-  * passengers on the street: PASSENGERS_PER_HOUR, at random times all day. Each lives in a cell of
+  * passengers on the street: POPULATION_SHARE of Tagapo's people (Meta 2020) in a day, at random
+    times all day (as many each hour). Each lives in a cell of
     Meta's 2020 population grid in Tagapo (data/population.csv), drawn by its people, and appears by
     the jeepney road nearest it (their door; on the side going their way). They walk along the
     sidewalk to the nearest roadside spot: KERB_MARGIN_M in from either end of a piece of road, as if
@@ -73,7 +74,8 @@ KERB_MARGIN_M = 10                 # jeepneys stop at least this far from either
 FIRST_M = 60                       # nobody waits in a line's first 60 m: its jeepneys come in at full speed
 STOP_S = 15                        # a jeepney stops at least 15 s (thesis: DWELL_S); boarding adds 2 s per passenger (vType)
 MIN_RIDE_M = 300                   # nobody rides a jeepney for less than this (thesis: MIN_RIDE, 500 m on its larger map)
-PASSENGERS_PER_HOUR = 240          # one new passenger on the street every 15 s on average, all day
+POPULATION_SHARE = 0.30            # passengers on the street in a day: 30% of Tagapo's people in Meta's 2020 grid
+                                   # (the group, 2026-12-03; 48,283 people: about 14,500 a day, 600 an hour)
 OUT_SHARE = 0.5                    # passengers on the street going to the end of the area or out of it
 SAME_ROAD_M = 30                   # a home's (or place's) road: the jeepney lines within this of the nearest one
 ENTRY_LOAD = (0.6, 1.0)            # riders: each jeepney comes in 60-100% full (of personCapacity), all day
@@ -566,8 +568,8 @@ def write_traffic(net, routes, lines, jeepneys, rng):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--passengers", type=float, default=PASSENGERS_PER_HOUR,
-                    help=f"new passengers on the street an hour, all day (default {PASSENGERS_PER_HOUR})")
+    ap.add_argument("--share", type=float, default=POPULATION_SHARE,
+                    help=f"passengers on the street in a day, as a share of Tagapo's people (default {POPULATION_SHARE})")
     ap.add_argument("--seed", type=int, default=SEED, help=f"for the random passengers (default {SEED})")
     args = ap.parse_args()
 
@@ -582,7 +584,8 @@ def main():
     places = [(r, on) for r, (on, _) in zip(locations, snapped_places)]
     rng = random.Random(args.seed)
 
-    passengers = make_passengers(net, routes, road, homes, places, rng, args.passengers)
+    per_hour = args.share * sum(p for _, _, p in cells) / 24     # Meta 2020's people in Tagapo x share, over the day
+    passengers = make_passengers(net, routes, road, homes, places, rng, per_hour)
     write_passengers(net, routes, road, passengers)
     riders, through = write_loaded(net, text, routes, road, jeepneys, places, rng)
     trips, about = write_traffic(net, routes, lines, jeepneys, random.Random(f"{args.seed}-traffic"))

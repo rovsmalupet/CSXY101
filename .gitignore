@@ -6,3 +6,6 @@ output/
 # Python
 __pycache__/
 .venv/
+
+# designated-stop files: run.py --spacing N makes them
+demand/stops_*/

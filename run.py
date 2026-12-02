@@ -1,9 +1,9 @@
 """Run the jeepney simulation: passengers flag jeepneys down, and the jeepneys stop for them.
 
-    python run.py                 # sumo-gui, press play
+    python run.py                 # sumo-gui, the morning rush 7:00-10:00 (the roads fill up in a few minutes); press play
     python run.py --nogui         # no window: prints the results at the end
-    python run.py --begin 7:00    # start at 7:00, the morning rush (the roads fill up in a few minutes)
-    python run.py --end 3600      # stop after the first hour (a clock time like 9:30, or seconds)
+    python run.py --begin 0:00 --end 24:00   # the whole day
+    python run.py --end 9:00      # stop at 9:00 instead (a clock time like 9:30, or seconds)
     python run.py --log           # also print every flag-down, boarding and drop-off
     python run.py --no-traffic    # without the counted cars, motorcycles, buses and trucks
 
@@ -684,8 +684,8 @@ def seconds(text):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--nogui", action="store_true", help="no window")
-    ap.add_argument("--begin", type=seconds, default=0, help="start at this time of day, e.g. 7:00 (default 0:00)")
-    ap.add_argument("--end", type=seconds, default=86400, help="stop at this time, e.g. 9:30 or 34200 (default 24:00)")
+    ap.add_argument("--begin", type=seconds, default=7 * 3600, help="start at this time of day, e.g. 6:30 (default 7:00, the morning rush)")
+    ap.add_argument("--end", type=seconds, default=10 * 3600, help="stop at this time, e.g. 9:30 or 34200 (default 10:00; 24:00 for the whole day)")
     ap.add_argument("--log", action="store_true", help="print every flag-down, boarding and drop-off")
     ap.add_argument("--no-traffic", action="store_true", help="without the counted cars, motorcycles, buses and trucks")
     ap.add_argument("--spacing", type=float, default=None,
