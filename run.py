@@ -2,12 +2,14 @@
 
     python run.py                 # sumo-gui, press play
     python run.py --nogui         # no window: prints the results at the end
-    python run.py --end 3600      # only the first hour (simulated seconds)
+    python run.py --begin 7:00    # start at 7:00, the morning rush (the roads fill up in a few minutes)
+    python run.py --end 3600      # stop after the first hour (a clock time like 9:30, or seconds)
     python run.py --log           # also print every flag-down, boarding and drop-off
-    python run.py --traffic       # also load the random cars and motorcycles (demand/traffic.rou.xml)
+    python run.py --no-traffic    # without the counted cars, motorcycles, buses and trucks
 
 The passengers (tools/make_demand.py) are people on the street, who walk to the road and flag a
-jeepney there, and riders, aboard jeepneys when they come in. run.py makes the jeepneys stop for them,
+jeepney there, and riders, aboard jeepneys when they come in. The other traffic is what the thesis's
+cameras counted (demand/traffic.rou.xml). run.py makes the jeepneys stop for them,
 with a simpler version of the thesis's flag-down controller (PASADA starosa_bayan/run.py):
   * a passenger at the roadside flags the NEAREST jeepney of a line going their way approaching
     within LOOKAHEAD_M that has a free seat (seats promised to other passengers count as taken) and
@@ -22,21 +24,29 @@ with a simpler version of the thesis's flag-down controller (PASADA starosa_baya
   * a rider's stop is booked when their jeepney comes in. Those going out of the area need none,
   * jeepneys stop nowhere else. A stop lasts at least STOP_S, plus 2 s for each passenger getting on.
 
-Each run writes output/: SUMO's tripinfo.xml (every jeepney's trip and every passenger's walks, wait
-and ride), stops.xml (every jeepney stop), statistics.xml, sumo.log (SUMO's messages) and summary.json
-(the numbers it prints).
+Each run writes output/: SUMO's tripinfo.xml (every vehicle's trip and every passenger's walks, wait
+and ride), stops.xml (every jeepney stop), statistics.xml, counts.xml (every vehicle passing where the
+cameras counted), sumo.log (SUMO's messages) and summary.json (the numbers it prints).
+
+The traffic counts: the simulation counts every vehicle passing where each camera counted (the
+nearest point of its road on the map: make_demand.site_edges), and at the end sets its counts beside
+the videos' for each video's minutes the run covered, per direction and class, in vehicles an hour,
+with the GEH statistic (GEH < 5 is a good match; thesis: counts.compare). The camera counts a jeepney
+as a car, bus or truck, so the simulation's jeepneys, buses and trucks are set against the camera's
+buses and trucks together ("large").
 
 Any other option goes to SUMO, e.g. python run.py --nogui --seed 7
 """
 
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 if os.environ.get("SUMO_HOME"):
@@ -47,16 +57,21 @@ import traci.constants as tc  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
-from make_demand import JEEPNEYS, LOADED, NET, PASSENGERS, STOP_S, TRAFFIC, kerb, road_lane  # noqa: E402
+from make_demand import (JEEPNEYS, LOADED, NET, PASSENGERS, STOP_S, TRAFFIC, kerb, load_counts,  # noqa: E402
+                         road_lane, site_edges)
 
 CONFIG = HERE / "jeepney.sumocfg"
 POLY = HERE / "network" / "barangays.poly.xml"
+SIGNALS = HERE / "network" / "signals.add.xml"
 OUTPUT = HERE / "output"
+WARMUP_S = 600                     # with --begin, the roads start empty: counts are compared from 10 min later
 LOOKAHEAD_M = 200.0                # a passenger flags jeepneys this close (thesis: LOOKAHEAD_M)
+CLASS_OF = {"car": "car", "motorcycle": "motorcycle", "bus": "large", "truck": "large", "jeepney": "large"}
+CLASSES = ["car", "motorcycle", "large"]
 JEEPNEY_VARS = [tc.VAR_ROAD_ID, tc.VAR_ROUTE_INDEX, tc.VAR_LANEPOSITION, tc.VAR_SPEED, tc.VAR_PERSON_NUMBER]
 GUI_SETTINGS = """<viewsettings>
     <scheme name="jeepney">
-        <vehicles vehicleQuality="2" showBlinker="1"/>
+        <vehicles vehicleQuality="2" showBlinker="1" vehicle_exaggeration="2"/>
         <persons person_exaggeration="4" person_minSize="2"/>
     </scheme>
     <delay value="20"/>
@@ -259,7 +274,7 @@ class FlagDown:
         """Where to stop for p while they walk, if they walk along the route of a line they can take:
         the nearest place a jeepney can stop on that piece of road, if close enough to board from."""
         edge = traci.person.getRoadID(p)
-        for line in c["lines"]:
+        for line in sorted(c["lines"]):              # sorted: a set's order changes from run to run
             if edge in self.kerb[line]:
                 lo, hi = self.kerb[line][edge]
                 pos = traci.person.getLanePosition(p)
@@ -332,20 +347,40 @@ class FlagDown:
 
 
 # ------------------------------------------------------------------------------ the run
-def run(gui, end, log, traffic, sumo_args):
+def write_loops(net, sites):
+    """output/counts.add.xml: an instant induction loop across every lane of each camera's edge, both
+    ways, halfway along it, writing every vehicle passing to output/counts.xml (thesis: counts.write_loops)."""
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+           "<!-- Generated by run.py: where the simulation counts traffic, as the cameras did. -->", "<additional>"]
+    for site, ways in site_edges(net, sites).items():
+        for way, edge in ways.items():
+            for lane in edge.getLanes():
+                if any(lane.allows(c) for c in ("passenger", "motorcycle", "bus", "truck")):
+                    xml.append(f'    <instantInductionLoop id="{site.replace(" ", "_")}|{way}|{lane.getIndex()}" '
+                               f'lane="{lane.getID()}" pos="{edge.getLength() / 2:.1f}" file="counts.xml"/>')
+    xml.append("</additional>")
+    (OUTPUT / "counts.add.xml").write_text("\n".join(xml) + "\n", encoding="utf-8")
+
+
+def run(gui, end, log, traffic, sumo_args, begin=0):
     OUTPUT.mkdir(exist_ok=True)
+    net = sumolib.net.readNet(str(NET))
+    sites = load_counts()
+    write_loops(net, sites)
     routes = [LOADED, PASSENGERS] + ([TRAFFIC] if traffic else [])
     cmd = [sumolib.checkBinary("sumo-gui" if gui else "sumo"), "-c", str(CONFIG),
-           "--route-files", ",".join(str(f) for f in routes), "--additional-files", str(POLY),
-           "--end", str(end), "--no-step-log",
+           "--route-files", ",".join(str(f) for f in routes),
+           "--additional-files", ",".join(str(f) for f in (POLY, SIGNALS, OUTPUT / "counts.add.xml")),
+           "--begin", str(begin), "--end", str(end), "--no-step-log",
            "--tripinfo-output", str(OUTPUT / "tripinfo.xml"), "--stop-output", str(OUTPUT / "stops.xml"),
            "--statistic-output", str(OUTPUT / "statistics.xml"), *sumo_args]
     if gui:
         (OUTPUT / "gui-settings.xml").write_text(GUI_SETTINGS, encoding="utf-8")
         cmd += ["--gui-settings-file", str(OUTPUT / "gui-settings.xml")]
-    controller = FlagDown(sumolib.net.readNet(str(NET)), log)
-    print(f"Starting {'sumo-gui' if gui else 'SUMO'}, until {clock(end)}"
-          f"{', with cars and motorcycles' if traffic else ''}. SUMO's messages go to output/sumo.log", flush=True)
+    controller = FlagDown(net, log)
+    print(f"Starting {'sumo-gui' if gui else 'SUMO'}, {clock(begin)} until {clock(end)}"
+          f"{', with the counted traffic' if traffic else ', without other traffic'}. "
+          "SUMO's messages go to output/sumo.log", flush=True)
     started = time.time()
     port = sumolib.miscutils.getFreeSocketPort()
     with open(OUTPUT / "sumo.log", "w", encoding="utf-8") as sumo_log:
@@ -371,6 +406,8 @@ def run(gui, end, log, traffic, sumo_args):
     sumo.wait()                                      # SUMO has written its outputs
     try:
         summary = summarise(controller)
+        if traffic and t is not None:
+            summary["counts"] = compare(sites, t, begin)
     except (ET.ParseError, FileNotFoundError) as e:
         raise SystemExit(f"Could not read SUMO's outputs in output/ ({e}): see output/sumo.log")
     log_text = (OUTPUT / "sumo.log").read_text(encoding="utf-8", errors="replace")
@@ -437,10 +474,66 @@ def summarise(controller):
         },
         "flagdown": {k: n[k] for k in ("flag-downs", "flagged while walking", "flagged jeepney drove past",
                                        "full jeepney drove past")},
-        "cars_and_motorcycles": {"trips": len(other), "time_loss_s": round(mean([x for _, x in other]), 1) if other else None},
+        "other_traffic": {"trips": len(other), "trip_min": minutes([d for d, _ in other]),
+                          "time_loss_s": round(mean([x for _, x in other]), 1) if other else None},
         "collisions": int(safety.get("collisions")) if safety is not None else None,
         "teleports": int(teleports.get("total")) if teleports is not None else None,
     }
+
+
+def geh(m, c):
+    """GEH of hourly flows m (simulated) and c (counted)."""
+    return math.sqrt(2 * (m - c) ** 2 / (m + c)) if m + c else 0.0
+
+
+def compare(sites, until, begin=0):
+    """The simulation's counts (output/counts.xml) beside each video the run covered (begin + WARMUP_S
+    to until: the time it reached), over all of a video's clips, per direction (both together where the videos' directions
+    are not matched): vehicles an hour per class, with GEH. Printed and returned for summary.json."""
+    seen, passed = set(), defaultdict(list)          # (site, direction) -> [(time, class)]
+    for _, el in ET.iterparse(OUTPUT / "counts.xml"):
+        if el.tag == "instantOut" and el.get("state") == "enter" and el.get("type") in CLASS_OF:
+            site, way, _ = el.get("id").split("|")
+            if (el.get("vehID"), site, way) not in seen:
+                seen.add((el.get("vehID"), site, way))
+                passed[(site.replace("_", " "), way)].append((float(el.get("time")), CLASS_OF[el.get("type")]))
+        el.clear()
+    print("\nTraffic counts: simulated vs video, vehicles an hour (GEH < 5 is a good match)")
+    rows, cells, good = [], 0, 0
+    for name, site in sites.items():
+        by_video = defaultdict(list)
+        for v in site["videos"]:
+            by_video[v["video"]].append(v)
+        for video, clips in by_video.items():
+            windows = [(v["start_s"], v["start_s"] + v["length_s"]) for v in clips]
+            when = " + ".join(f"{clock(a)[:5]}-{clock(b)[:5]}" for a, b in windows)
+            if until < max(b for _, b in windows):
+                print(f"  {name} {when}: the run stopped before this video ended")
+                continue
+            if begin and min(a for a, _ in windows) < begin + WARMUP_S:
+                print(f"  {name} {when}: the run began too late for this video (the roads fill up first)")
+                continue
+            length = sum(b - a for a, b in windows)
+            for way in (list(clips[0]["types"]) if site["sided"] else ["both"]):
+                both = [way] if site["sided"] else list(clips[0]["types"])
+                sim = Counter(c for w in both for t, c in passed[(name, w)] if any(a <= t < b for a, b in windows))
+                line = f"  {name} {when} {way:4s}"
+                row = {"site": name, "video": video, "when": when, "direction": way, "simulated": {}, "video_count": {},
+                       "geh": {}}
+                for c in CLASSES + ["all"]:
+                    m = (sum(sim.values()) if c == "all" else sim[c]) * 3600 / length
+                    o = sum(v["types"][w][t] * v["length_s"] for v in clips for w in both for t in v["types"][w]
+                            if c == "all" or CLASS_OF[t] == c) / length
+                    g = geh(m, o)
+                    row["simulated"][c], row["video_count"][c], row["geh"][c] = round(m), round(o), round(g, 1)
+                    line += f"  {c} {m:5.0f} vs {o:5.0f} (GEH {g:4.1f})"
+                    if c != "all":
+                        cells, good = cells + 1, good + (g < 5)
+                print(line)
+                rows.append(row)
+    if cells:
+        print(f"  GEH < 5 in {good} of {cells} direction-class cells ({100 * good / cells:.0f}%; the thesis's target: 85%)")
+    return {"rows": rows, "cells": cells, "geh_below_5": good}
 
 
 ROWS = [
@@ -465,7 +558,9 @@ ROWS = [
     ("  while walking to the road", "flagdown", "flagged while walking"),
     ("  flagged jeepney drove past", "flagdown", "flagged jeepney drove past"),
     ("  full jeepney drove past", "flagdown", "full jeepney drove past"),
-    ("Car and motorcycle trips (--traffic)", "cars_and_motorcycles", "trips"),
+    ("Cars, motorcycles, buses and trucks", "other_traffic", "trips"),
+    ("  trip (mean, min)", "other_traffic", "trip_min"),
+    ("  time lost to traffic (mean, s)", "other_traffic", "time_loss_s"),
     ("Collisions (SUMO warnings)", None, "collisions"),
     ("Teleports", None, "teleports"),
     ("SUMO warnings (in sumo.log)", None, "sumo_warnings"),
@@ -478,17 +573,31 @@ def table(summary):
     for label, group, key in ROWS:
         v = (summary.get(group) or {}).get(key) if group else summary.get(key)
         print(f"{label:<{width}}{'-' if v is None else v:>10}")
+    counts = summary.get("counts")
+    if counts and counts["cells"]:
+        print(f"{'Traffic counts with GEH < 5':<{width}}{counts['geh_below_5']:>7} of {counts['cells']}")
     print(f"\nUntil {summary['ended']}, took {summary['run_time_s']} s. Wrote output/summary.json")
+
+
+def seconds(text):
+    """A time of day as 7:00, 7:30:15 or seconds after midnight."""
+    parts = [float(x) for x in text.split(":")]
+    if len(parts) == 1:
+        return int(parts[0])
+    return int(parts[0] * 3600 + parts[1] * 60 + (parts[2] if len(parts) > 2 else 0))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--nogui", action="store_true", help="no window")
-    ap.add_argument("--end", type=int, default=86400, help="simulated seconds (default 86400, a whole day)")
+    ap.add_argument("--begin", type=seconds, default=0, help="start at this time of day, e.g. 7:00 (default 0:00)")
+    ap.add_argument("--end", type=seconds, default=86400, help="stop at this time, e.g. 9:30 or 34200 (default 24:00)")
     ap.add_argument("--log", action="store_true", help="print every flag-down, boarding and drop-off")
-    ap.add_argument("--traffic", action="store_true", help="also load the random cars and motorcycles")
+    ap.add_argument("--no-traffic", action="store_true", help="without the counted cars, motorcycles, buses and trucks")
     args, sumo_args = ap.parse_known_args()
-    table(run(not args.nogui, args.end, args.log, args.traffic, sumo_args))
+    if args.end <= args.begin:
+        ap.error("--end must be after --begin")
+    table(run(not args.nogui, args.end, args.log, not args.no_traffic, sumo_args, args.begin))
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@
         <net-file value="network/tagapo.net.xml"/>
         <!-- only the jeepneys: python run.py adds the passengers and makes the jeepneys stop for them -->
         <route-files value="demand/jeepneys.rou.xml"/>
-        <additional-files value="network/barangays.poly.xml"/>
+        <additional-files value="network/barangays.poly.xml,network/signals.add.xml"/>
     </input>
     <time>
         <begin value="0"/>
@@ -16,7 +16,9 @@
         <!-- as in the thesis: sublanes, so motorcycles can filter past jeepneys -->
         <lateral-resolution value="0.4"/>
         <time-to-teleport value="-1"/>
+        <ignore-junction-blocker value="60"/>
         <collision.action value="warn"/>
+        <collision.check-junctions value="true"/>
     </processing>
     <random_number>
         <seed value="42"/>

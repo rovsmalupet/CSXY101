@@ -1,0 +1,15 @@
+site,road,lon,lat,directions_matched,video,clip,start_s,length_s,direction,car,motorcycle,bus,truck
+Balibago N1,National Highway 1,121.105583,14.296889,yes,traffic_count_Balibago_morning_Nov14,1,25822,1799,N,438.2,1696.9,126.1,160.1
+Balibago N1,National Highway 1,121.105583,14.296889,yes,traffic_count_Balibago_morning_Nov14,1,25822,1799,S,274.1,746.4,60.0,90.0
+Balibago N1,National Highway 1,121.105583,14.296889,yes,traffic_count_Balibago_noon,1,41264,1799,N,428.2,1182.7,92.1,166.1
+Balibago N1,National Highway 1,121.105583,14.296889,yes,traffic_count_Balibago_noon,1,41264,1799,S,426.2,718.4,32.0,172.1
+Balibago N1,National Highway 1,121.105583,14.296889,yes,traffic_count_Balibago_midday_Nov13,1,51031,1799,N,484.3,1146.6,92.0,158.1
+Balibago N1,National Highway 1,121.105583,14.296889,yes,traffic_count_Balibago_midday_Nov13,1,51031,1799,S,540.3,926.5,22.0,212.1
+Tagapo Rizal,Rizal Boulevard,121.105585,14.317625,no,traffic_count_Tagapo_morning,1,26831,605,SE,220.2,669.6,8.9,35.7
+Tagapo Rizal,Rizal Boulevard,121.105585,14.317625,no,traffic_count_Tagapo_morning,1,26831,605,NW,220.2,669.6,8.9,35.7
+Tagapo Rizal,Rizal Boulevard,121.105585,14.317625,no,traffic_count_Tagapo_morning,2,28939,648,SE,199.9,685.6,13.9,63.8
+Tagapo Rizal,Rizal Boulevard,121.105585,14.317625,no,traffic_count_Tagapo_morning,2,28939,648,NW,199.9,685.6,13.9,63.8
+Tagapo Rizal,Rizal Boulevard,121.105585,14.317625,no,traffic_count_Tagapo_noon,1,41050,1224,SE,204.4,377.9,20.6,57.3
+Tagapo Rizal,Rizal Boulevard,121.105585,14.317625,no,traffic_count_Tagapo_noon,1,41050,1224,NW,204.4,377.9,20.6,57.3
+Tagapo Rizal,Rizal Boulevard,121.105585,14.317625,no,traffic_count_Tagapo_afternoon,1,51738,1293,SE,208.8,498.4,13.9,50.1
+Tagapo Rizal,Rizal Boulevard,121.105585,14.317625,no,traffic_count_Tagapo_afternoon,1,51738,1293,NW,208.8,498.4,13.9,50.1
