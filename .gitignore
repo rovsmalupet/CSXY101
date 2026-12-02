@@ -6,3 +6,11 @@ output/
 # Python
 __pycache__/
 .venv/
+
+generated/
+pilot_results/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+*.pptx
+*.pdf

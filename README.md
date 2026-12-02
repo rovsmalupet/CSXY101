@@ -7,9 +7,21 @@ jeepneys driving them in both directions, random passengers riding them, and a l
 It compares two ways jeepneys pick up passengers: **at fixed stops** about every 200 m, or **by
 flag-down**, wherever a passenger is waiting.
 
+- Scope: selected roads in these three barangays, not the whole city.
+- Study goal: balance traffic flow and passenger walking distance (SDG 11).
+
 ## Run it
 
-You need [SUMO](https://eclipse.dev/sumo/) (tested with 1.27.0) and Python 3. From this folder:
+- [SUMO](https://eclipse.dev/sumo/) (tested with 1.27.0), with `sumo` and `sumo-gui` on PATH.
+- Python 3.10 or later.
+- Set `SUMO_HOME` if the SUMO tools are not found.
+- From this folder, install the Python packages:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Run either pickup policy:
 
 ```bash
 python run.py flagdown      # opens sumo-gui, press play: passengers flag jeepneys down
@@ -23,7 +35,8 @@ python run.py compare       # both, without a window, one after the other, and a
   - `tripinfo.xml`: every vehicle's trip, and every passenger's walks, wait and ride;
   - `stops.xml`: every jeepney stop;
   - `summary.json`: the numbers in the table;
-  - `sumo.log`: SUMO's messages.
+  - `sumo.log`: standard output;
+  - `sumo-errors.log`: warnings and errors.
 - `compare` also writes `output/comparison.csv`.
 - Any other option goes to SUMO, for example `--seed 7`.
 
@@ -91,7 +104,7 @@ In both ways, a jeepney stops for at least 5 s, plus 2 s for each passenger gett
 
 ## Comparing them
 
-`python run.py compare` runs a whole day of each (about 10 minutes in all) and prints this (seed 42):
+Original team-reported full-day comparison (seed 42; runtime depends on the computer):
 
 | | Fixed stops | Flag-down |
 |---|---:|---:|
@@ -115,6 +128,58 @@ In both ways, a jeepney stops for at least 5 s, plus 2 s for each passenger gett
 
 These numbers are from one run with stand-in demand (240 passengers and 480 vehicles an hour), not a calibrated result.
 
+## Try other stop spacings
+
+```bash
+python tools/make_demand.py --spacing 300 --seed 42 --end 3600 --drain 1800
+python run.py compare --inputs generated --end 5400 --seed 42
+```
+
+- Saves new inputs in `generated/`; keeps the bundled inputs unchanged.
+- Same passengers and private-vehicle departures for both pickup policies.
+- Demand ends after one hour; jeepneys keep running for 30 more minutes to finish trips.
+- Generated fixed-stop passengers use the ordered stop pair with the shortest estimated total walk.
+- `--passengers`: total passenger arrivals per hour.
+- `--vehicles`: cars and motorcycles per hour **at each road entry**.
+- `--headway`: seconds between jeepneys on each line (default 300).
+
+## Repeated experiments
+
+```bash
+python experiments.py --verify-only
+python experiments.py --runs 1 --conditions normal --output pilot_results
+python experiments.py --runs 30 --workers 4
+```
+
+| Setting | Default |
+|---|---|
+| Pickup policies | Flag-down; fixed stops at 100, 200, 300, 400 and 500 m |
+| Conditions | Normal, rain and peak demand |
+| Repetitions | 30 random seeds per combination: 540 runs, plus four verification runs |
+| Time | One hour of demand, then 30 minutes to finish trips |
+| Rain | Motorized lane speeds at 70%; reaction time 1.5 s |
+| Peak | 1.5 times passenger demand; twice private traffic |
+
+- Rain and peak settings are assumptions, not measured local conditions.
+- Monte Carlo: repeat each combination with different random seeds to measure variation.
+- Verification: zero passengers and zero private traffic, each under both policies.
+- Results go in `results/`: run records, means, confidence intervals, paired comparisons and PNG charts.
+- Search: best of the five tested spacings, weighting traffic delay and passenger journey time equally.
+- Limits: mean planned walk at most 400 m; passenger and private-vehicle completion at least 95%.
+- Change `--traffic-weight`, `--max-walk` or `--min-completion` to test those assumptions.
+- A search score above 1 is worse than flag-down under the chosen weights.
+- Completed runs are reused; use a new `--output` folder after changing code.
+
+## Progress and limits
+
+- Passed: a one-hour comparison of the original model, four extreme-condition checks and all 18 one-seed pilot cases.
+- Pilot: all scheduled passengers and private vehicles finished; two cases recorded one collision warning each.
+- Still needed: investigate warnings, run 30–50 seeds per combination, and finish the report and presentation.
+- Real geography is included; hourly demand and travel times still need local measurements.
+- Reported vehicle counts have no supplied raw records, survey dates or observation periods.
+- The best tested spacing is not proof of globally optimal stop placement or an improvement over flag-down.
+- Confirm SUMO with the instructor: the proposal names it, but the specification lists other toolkits.
+
 ## Other traffic
 
 A little other traffic, so the jeepneys aren't alone on the road. 120 vehicles an hour come in at
@@ -126,14 +191,18 @@ Street), 480 an hour in all, at random times. Each goes out at one of the other 
 - They enter already moving, like the jeepneys.
 - SUMO warns of a few collisions a day (table above). They happen when a car moves in beside a jeepney slowing down to stop (sublanes). Collisions only give a warning (`collision.action`): nobody is removed.
 
-To change the number of passengers or vehicles, run for example
-`python tools/make_demand.py --passengers 120 --vehicles 60` (both per hour).
+- To change demand: `python tools/make_demand.py --passengers 120 --vehicles 60 --end 3600 --drain 1800`.
+- Run the new inputs with `python run.py compare --inputs generated --end 5400`.
+- Passenger rate is total; private-vehicle rate is per road entry.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `run.py` | Runs either way (with the flag-down controller) or compares both |
+| `experiments.py` | Repeats scenarios, checks behavior and searches stop spacings |
+| `requirements.txt` | Python packages |
+| `data/traffic_mix.csv` | Reported Balibago vehicle counts; raw observations not supplied |
 | `jeepney.sumocfg` | What both ways share: the roads, jeepneys and other traffic, one whole day, sublanes of 0.4 m |
 | `network/santarosa_3brgy.net.xml` | The roads |
 | `network/barangays.poly.xml` | The three barangay outlines, drawn in sumo-gui |
@@ -159,13 +228,9 @@ again, with SUMO, `shapely` and `pyproj` installed:
 python tools/build_from_thesis.py --thesis ../PASADA-abm-starosa-bayan/starosa_bayan
 ```
 
-`tools/make_demand.py` then makes the pickup spots, the jeepneys with stops, both passenger files
-and the other traffic. It only needs SUMO, and always gives the same files (the randomness has a
-fixed seed). Run it again after `build_from_thesis.py`:
-
-```bash
-python tools/make_demand.py
-```
+- `tools/make_demand.py` makes the pickup spots, jeepneys with stops, passengers and other traffic.
+- New files go in `generated/`; the same seed and settings give the same demand.
+- Run it after rebuilding the network, then use `--inputs generated` as shown above.
 
 ## Sources
 
