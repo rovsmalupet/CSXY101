@@ -1,5 +1,7 @@
 # Jeepney ABM: Tagapo
 
+> What changed, why, and what is still open: see [PROGRESS.md](PROGRESS.md). AI assistants should read it first.
+
 A small SUMO simulation of barangay **Tagapo**, Santa Rosa, Laguna. It has only the two roads
 jeepneys run on there, **National Highway 1 and Rizal Boulevard**, each going on 200 m past Tagapo's
 boundary, and the jeepneys driving them in both directions. **SM City Santa Rosa**, on National

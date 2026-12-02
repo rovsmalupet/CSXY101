@@ -369,7 +369,7 @@ def write_loops(net, sites):
 
 
 def run(gui, end, log, traffic, sumo_args, begin=0, spacing=None):
-    OUTPUT.mkdir(exist_ok=True)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     passengers, loaded, extra = PASSENGERS, LOADED, []
     if spacing:                                      # designated stops every `spacing` m
         folder = make_stops.stops_dir(spacing)
@@ -690,7 +690,11 @@ def main():
     ap.add_argument("--no-traffic", action="store_true", help="without the counted cars, motorcycles, buses and trucks")
     ap.add_argument("--spacing", type=float, default=None,
                     help="designated stops every this many metres (e.g. 300) instead of flag-down")
+    ap.add_argument("--output", default=None, help="write the run's files to this folder (default output/)")
     args, sumo_args = ap.parse_known_args()
+    if args.output:                                  # several runs at once each need their own folder
+        global OUTPUT
+        OUTPUT = Path(args.output).resolve()
     if args.end <= args.begin:
         ap.error("--end must be after --begin")
     table(run(not args.nogui, args.end, args.log, not args.no_traffic, sumo_args, args.begin, args.spacing))
