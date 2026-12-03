@@ -1,0 +1,7 @@
+<viewsettings>
+    <scheme name="jeepney">
+        <vehicles vehicleQuality="2" showBlinker="1" vehicle_exaggeration="2"/>
+        <persons person_exaggeration="4" person_minSize="2"/>
+    </scheme>
+    <delay value="20"/>
+</viewsettings>

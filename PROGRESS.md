@@ -65,6 +65,17 @@ python tools/run_all.py --spacings 200 400 600 800 1000 1200 1400 1600 1800 2000
 
 ## Change log (newest first)
 
+### 2026-12-03 08:05, Rovick: merged ulannn14's c12bd34 ("fixed error"); results sorted by passenger version
+- Kept `tools/make_graphs.py` (graphs of `optimal_check.csv`, `python tools/make_graphs.py`).
+- `tools/run_all.py` in c12bd34 never called its run function (an unfinished conflict fix), so it ran
+  nothing. Restored the working parallel version and kept its intended change: `optimal_check.csv`
+  lists every finished run in the folder, from this or earlier commands.
+- The 1100-1900 m results in c12bd34 were made with the **old** passenger files (458 passengers in 3 hours
+  at 1400 m, against about 1,500 with the current files), probably because old `demand/stops_*/` folders
+  stayed on that computer after git stopped tracking them. They and their graphs were moved to
+  `results/0700-1000_old_passengers/`. **If you have old `demand/stops_*/` folders, delete them** so
+  `run.py --spacing` rebuilds them from the current passengers.
+
 ### 2026-12-03 07:43, Rovick: run several simulations at once (not committed yet)
 - `run.py --output DIR` writes a run's files to its own folder (default `output/`).
 - `run_all.py --jobs N` runs N simulations at once (default 4), each in `output/runs/<name>/`, then

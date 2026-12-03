@@ -9,8 +9,8 @@ numbers for finding the optimal setup into one CSV.
 Each run's output/ is copied to results/<label>/<behaviour>_seed<N>/ (label: "whole_day" or the time
 window, e.g. "0700-0900"). A run already there is skipped, so if it stops (or you close it) just run the
 same command again and it goes on where it stopped. --jobs N runs N simulations at once (default 4),
-each in its own folder under output/runs/. After each run, results/<label>/optimal_check.csv
-is written again with every finished run: one row each.
+each in its own folder under output/runs/. results/<label>/optimal_check.csv is written at the end with
+every finished run in that folder (from this or earlier commands): one row each.
 """
 
 import argparse
@@ -100,8 +100,11 @@ def main():
             print(f"[{time.time() - started:.0f} s] {name}: " + ("done" if code == 0 else
                   f"FAILED (exit code {code}), see output/runs/{name}/run_all.log"), flush=True)
 
-    rows = [row(json.loads((folder / name_of(seed, s) / "summary.json").read_text(encoding="utf-8")), seed)
-            for seed, s in runs if (folder / name_of(seed, s) / "summary.json").exists()]
+    done = sorted((d for d in folder.iterdir() if (d / "summary.json").exists()),   # every finished run in the
+                  key=lambda d: (d.name.split("_seed")[0] != "flagdown", d.name.split("_seed")[0],  # folder, from
+                                 int(d.name.split("_seed")[1])))                    # this or earlier commands
+    rows = [row(json.loads((d / "summary.json").read_text(encoding="utf-8")), int(d.name.split("_seed")[1]))
+            for d in done]
     if rows:
         with open(folder / "optimal_check.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
