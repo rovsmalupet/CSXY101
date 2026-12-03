@@ -65,6 +65,23 @@ python tools/run_all.py --spacings 200 400 600 800 1000 1200 1400 1600 1800 2000
 
 ## Change log (newest first)
 
+### 2026-12-03 08:10, Rovick: sample run results (`results/0700-1000/`)
+Flag-down and stops every 200, 1000 and 2000 m, 07:00-10:00, seeds 42 and 43 (8 runs, 22 minutes with
+`--jobs 4`). Means of the two seeds; graphs in `results/0700-1000/graph_*.png`.
+
+| | Flag-down | 200 m | 1000 m | 2000 m |
+|---|---|---|---|---|
+| Private vehicle speed (km/h) | 14.9 | 16.4 | 19.3 | 17.6 |
+| Jeepney speed (km/h) | 9.8 | 12.0 | 17.2 | 16.0 |
+| Passenger walk in all (m) | 33 | 129 | 389 | none got off inside |
+| Waiting (min) | 1.6 | 1.5 | 1.3 | 1.2 |
+| Walked the whole way (of 1,832) | 0 | 0 | 352 (456 m each) | 842 (725 m each) |
+
+- Every spacing tested was faster than flag-down; 1000 m was fastest. Tentative: 2 seeds, 3 spacings.
+- Flag-down seed 43 jammed on Rizal Boulevard (no vehicle passed the Rizal camera; 8,938 other vehicles
+  finished against about 14,000). 1000 m seed 42 finished fewer trips too (11,679). Speeds count only
+  finished trips, so a jam can make a run look faster. Northbound GEH 26-32 in every run (see Open issues).
+
 ### 2026-12-03 08:05, Rovick: merged ulannn14's c12bd34 ("fixed error"); results sorted by passenger version
 - Kept `tools/make_graphs.py` (graphs of `optimal_check.csv`, `python tools/make_graphs.py`).
 - `tools/run_all.py` in c12bd34 never called its run function (an unfinished conflict fix), so it ran

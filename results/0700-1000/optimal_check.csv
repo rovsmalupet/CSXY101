@@ -1,2 +1,9 @@
 behaviour,spacing_m,seed,private_cars_trips,private_cars_travel_time_min,private_cars_speed_kmh,motorcycles_trips,motorcycles_travel_time_min,motorcycles_speed_kmh,private_vehicles_trips,private_vehicles_travel_time_min,private_vehicles_speed_kmh,jeepneys_trips,jeepneys_travel_time_min,jeepneys_speed_kmh,passenger_walk_to_the_road_m,passenger_walk_from_the_jeepney_m,passenger_walk_total_m,rider_walk_from_the_jeepney_m,passenger_wait_min,walked_the_whole_way,walked_the_whole_way_m,collisions,teleports,ended,run_time_s
 flag-down,,42,3800,9.39,13.83,9378,7.51,15.63,13178,8.05,15.11,373,12.97,10.47,12.8,20.2,32.5,19.3,1.71,0,,1086,0,10:00:00,330
+designated stops every 200 m,200.0,42,3740,9.97,14.69,9289,7.59,16.79,13029,8.27,16.19,369,13.29,11.78,67.7,63.5,129.2,62.4,1.43,0,,966,0,10:00:00,385
+designated stops every 1000 m,1000.0,42,3285,7.55,19.64,7743,5.23,21.22,11028,5.92,20.75,342,6.64,18.58,219.0,195.5,390.9,234.0,1.26,353,456.2,421,0,10:00:00,408
+designated stops every 2000 m,2000.0,42,3827,8.46,15.72,9501,6.66,18.04,13328,7.17,17.37,389,9.45,15.64,397.7,,,368.2,1.17,843,724.0,996,0,10:00:00,357
+flag-down,,43,2628,9.98,13.26,5719,7.34,15.33,8347,8.17,14.68,245,13.78,9.22,12.2,22.4,33.1,20.7,1.55,0,,859,0,10:00:00,1305
+designated stops every 200 m,200.0,43,3552,9.76,15.14,8966,7.43,17.22,12518,8.09,16.63,343,12.47,12.26,67.6,64.2,129.5,62.3,1.52,0,,925,0,10:00:00,455
+designated stops every 1000 m,1000.0,43,3815,8.22,16.27,9428,6.3,18.49,13243,6.85,17.85,381,8.93,15.84,219.3,191.7,387.9,233.3,1.26,351,456.2,969,0,10:00:00,399
+designated stops every 2000 m,2000.0,43,3811,8.06,16.29,9506,6.3,18.52,13317,6.8,17.88,389,8.6,16.33,397.4,,,368.5,1.15,841,725.3,965,0,10:00:00,398
