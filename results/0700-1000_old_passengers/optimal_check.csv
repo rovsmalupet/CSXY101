@@ -1,0 +1,11 @@
+behaviour,spacing_m,seed,private_cars_trips,private_cars_travel_time_min,private_cars_speed_kmh,motorcycles_trips,motorcycles_travel_time_min,motorcycles_speed_kmh,private_vehicles_trips,private_vehicles_travel_time_min,private_vehicles_speed_kmh,jeepneys_trips,jeepneys_travel_time_min,jeepneys_speed_kmh,passenger_walk_to_the_road_m,passenger_walk_from_the_jeepney_m,passenger_walk_total_m,rider_walk_from_the_jeepney_m,passenger_wait_min,walked_the_whole_way,walked_the_whole_way_m,collisions,teleports,ended,run_time_s
+flag-down,,42,3776,10.33,13.96,9409,8.0,16.08,13185,8.67,15.48,367,14.48,10.79,12.1,17.8,28.0,19.0,1.57,0,,1042,0,10:00:00,290
+designated stops every 100 m,100.0,42,3791,9.44,14.89,9539,7.4,16.86,13330,7.98,16.3,379,12.46,11.87,30.7,28.3,57.9,30.3,1.41,0,,1086,0,10:00:00,264
+designated stops every 200 m,200.0,42,3725,9.32,15.24,9333,7.4,17.32,13058,7.94,16.73,370,12.7,12.47,66.7,54.5,119.9,62.6,1.33,0,,1040,0,10:00:00,270
+designated stops every 300 m,300.0,42,3731,9.44,15.63,9349,7.36,17.77,13080,7.95,17.16,369,12.4,13.24,94.6,93.1,185.2,81.0,1.27,0,,975,0,10:00:00,285
+designated stops every 400 m,400.0,42,3524,9.27,15.82,8858,6.77,18.19,12382,7.48,17.52,341,10.19,14.41,111.8,122.4,231.6,117.5,1.3,11,340.7,827,0,10:00:00,271
+designated stops every 500 m,500.0,42,3795,8.74,15.66,9396,6.64,18.03,13191,7.24,17.35,379,10.08,14.54,132.6,150.3,275.1,161.9,1.24,23,399.8,991,0,10:00:00,265
+designated stops every 700 m,700.0,42,3778,8.84,15.97,9453,6.85,18.18,13231,7.42,17.55,379,10.55,14.88,212.8,177.2,380.3,161.3,1.25,104,437.0,958,0,10:00:00,273
+designated stops every 1000 m,1000.0,42,3773,8.0,16.25,9376,6.39,18.5,13149,6.85,17.85,381,9.31,15.77,225.3,186.9,373.6,233.0,1.17,151,455.2,970,0,10:00:00,239
+designated stops every 1500 m,1500.0,42,3812,8.51,15.77,9521,6.69,18.11,13333,7.21,17.44,385,9.66,15.19,448.8,289.3,644.3,345.8,1.3,271,607.9,1016,0,10:00:00,254
+designated stops every 2000 m,2000.0,42,3842,8.46,15.82,9531,6.49,18.34,13373,7.06,17.62,390,9.26,15.97,374.9,,,371.1,1.22,351,721.4,949,0,10:00:00,709

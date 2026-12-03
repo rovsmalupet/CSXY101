@@ -1,68 +1,68 @@
 {
   "optimal_check": {
     "private_cars": {
-      "trips": 3773,
-      "travel_time_min": 8.0,
-      "speed_kmh": 16.25
+      "trips": 3285,
+      "travel_time_min": 7.55,
+      "speed_kmh": 19.64
     },
     "motorcycles": {
-      "trips": 9376,
-      "travel_time_min": 6.39,
-      "speed_kmh": 18.5
+      "trips": 7743,
+      "travel_time_min": 5.23,
+      "speed_kmh": 21.22
     },
     "private_vehicles": {
-      "trips": 13149,
-      "travel_time_min": 6.85,
-      "speed_kmh": 17.85
+      "trips": 11028,
+      "travel_time_min": 5.92,
+      "speed_kmh": 20.75
     },
     "jeepneys": {
-      "trips": 381,
-      "travel_time_min": 9.31,
-      "speed_kmh": 15.77
+      "trips": 342,
+      "travel_time_min": 6.64,
+      "speed_kmh": 18.58
     },
-    "passenger_walk_to_the_road_m": 225.3,
-    "passenger_walk_from_the_jeepney_m": 186.9,
-    "passenger_walk_total_m": 373.6,
-    "rider_walk_from_the_jeepney_m": 233.0,
-    "passenger_wait_min": 1.17,
-    "walked_the_whole_way": 151,
-    "walked_the_whole_way_m": 455.2
+    "passenger_walk_to_the_road_m": 219.0,
+    "passenger_walk_from_the_jeepney_m": 195.5,
+    "passenger_walk_total_m": 390.9,
+    "rider_walk_from_the_jeepney_m": 234.0,
+    "passenger_wait_min": 1.26,
+    "walked_the_whole_way": 353,
+    "walked_the_whole_way_m": 456.2
   },
   "passengers": {
-    "appeared": 575,
-    "got_off_inside": 201,
-    "rode_out_of_the_area": 339,
-    "walk_to_the_road_min": 3.09,
-    "wait_min": 1.17,
-    "longest_wait_min": 5.67,
-    "ride_min": 3.45,
-    "walk_from_the_jeepney_min": 2.59,
-    "door_to_door_min": 9.94,
-    "until_out_of_the_area_min": 7.92
+    "appeared": 1467,
+    "got_off_inside": 426,
+    "rode_out_of_the_area": 767,
+    "walk_to_the_road_min": 3.0,
+    "wait_min": 1.26,
+    "longest_wait_min": 7.52,
+    "ride_min": 3.0,
+    "walk_from_the_jeepney_min": 2.67,
+    "door_to_door_min": 9.85,
+    "until_out_of_the_area_min": 7.31
   },
   "riders": {
-    "came_in": 7474,
-    "got_off_inside": 3462,
-    "rode_out_of_the_area": 3375
+    "came_in": 6395,
+    "got_off_inside": 3134,
+    "rode_out_of_the_area": 3059
   },
   "jeepneys": {
-    "trips": 381,
-    "trip_min": 9.31,
-    "stops": 751,
-    "stop_s": 17.0
+    "trips": 342,
+    "trip_min": 6.64,
+    "stops": 670,
+    "stop_s": 19.2
   },
   "flagdown": {
-    "flag-downs": 520,
+    "flag-downs": 1151,
     "flagged while walking": 0,
-    "flagged jeepney drove past": 0,
-    "full jeepney drove past": 87
+    "flagged jeepney drove past": 2,
+    "full jeepney drove past": 327
   },
   "other_traffic": {
-    "trips": 13985,
-    "trip_min": 6.94,
-    "time_loss_s": 236.6
+    "trips": 11679,
+    "trip_min": 5.92,
+    "time_loss_s": 166.1
   },
-  "collisions": 970,
+  "collisions": 421,
   "teleports": 0,
   "counts": {
     "rows": [
@@ -72,10 +72,10 @@
         "when": "07:10-07:40",
         "direction": "N",
         "simulated": {
-          "car": 216,
-          "motorcycle": 810,
-          "large": 136,
-          "all": 1163
+          "car": 210,
+          "motorcycle": 760,
+          "large": 126,
+          "all": 1097
         },
         "video_count": {
           "car": 438,
@@ -84,10 +84,10 @@
           "all": 2421
         },
         "geh": {
-          "car": 12.3,
-          "motorcycle": 25.0,
-          "large": 10.3,
-          "all": 29.7
+          "car": 12.7,
+          "motorcycle": 26.7,
+          "large": 11.2,
+          "all": 31.6
         }
       },
       {
@@ -96,10 +96,10 @@
         "when": "07:10-07:40",
         "direction": "S",
         "simulated": {
-          "car": 212,
-          "motorcycle": 716,
-          "large": 142,
-          "all": 1071
+          "car": 200,
+          "motorcycle": 714,
+          "large": 138,
+          "all": 1053
         },
         "video_count": {
           "car": 274,
@@ -108,10 +108,10 @@
           "all": 1170
         },
         "geh": {
-          "car": 4.0,
-          "motorcycle": 1.1,
-          "large": 0.7,
-          "all": 3.0
+          "car": 4.8,
+          "motorcycle": 1.2,
+          "large": 1.0,
+          "all": 3.5
         }
       },
       {
@@ -120,10 +120,10 @@
         "when": "07:27-07:37 + 08:02-08:13",
         "direction": "both",
         "simulated": {
-          "car": 425,
-          "motorcycle": 1342,
-          "large": 121,
-          "all": 1888
+          "car": 408,
+          "motorcycle": 1322,
+          "large": 118,
+          "all": 1847
         },
         "video_count": {
           "car": 419,
@@ -132,19 +132,19 @@
           "all": 1899
         },
         "geh": {
-          "car": 0.3,
-          "motorcycle": 0.4,
-          "large": 0.3,
-          "all": 0.3
+          "car": 0.6,
+          "motorcycle": 0.9,
+          "large": 0.5,
+          "all": 1.2
         }
       }
     ],
     "cells": 9,
     "geh_below_5": 6
   },
-  "sumo_warnings": 978,
+  "sumo_warnings": 429,
   "ended": "10:00:00",
-  "run_time_s": 239,
+  "run_time_s": 408,
   "traffic": true,
   "behaviour": "designated stops every 1000 m",
   "spacing_m": 1000.0

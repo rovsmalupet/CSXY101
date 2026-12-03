@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-03T04:08:29.382792+08:00 by Eclipse SUMO sumo 1.27.0
+<!-- generated on 2026-12-03T07:42:19.657084+08:00 by Eclipse SUMO sumo 1.27.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
-        <net-file value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network/tagapo.net.xml"/>
-        <route-files value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\stops_2000\jeepneys_loaded.rou.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\stops_2000\passengers.rou.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\traffic.rou.xml"/>
-        <additional-files value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network\barangays.poly.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network\signals.add.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\counts.add.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\stops_2000\jeepney_stops.add.xml"/>
+        <net-file value="C:\Users\user\Desktop\THESIS\CSXY101\network/tagapo.net.xml"/>
+        <route-files value="C:\Users\user\Desktop\THESIS\CSXY101\demand\stops_2000\jeepneys_loaded.rou.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\stops_2000\passengers.rou.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\traffic.rou.xml"/>
+        <additional-files value="C:\Users\user\Desktop\THESIS\CSXY101\network\barangays.poly.xml,C:\Users\user\Desktop\THESIS\CSXY101\network\signals.add.xml,C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_2000_seed42\counts.add.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\stops_2000\jeepney_stops.add.xml"/>
     </input>
 
     <output>
-        <tripinfo-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\tripinfo.xml"/>
-        <stop-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\stops.xml"/>
-        <statistic-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\statistics.xml"/>
+        <tripinfo-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_2000_seed42\tripinfo.xml"/>
+        <stop-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_2000_seed42\stops.xml"/>
+        <statistic-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_2000_seed42\statistics.xml"/>
     </output>
 
     <time>
@@ -34,7 +34,7 @@
     </report>
 
     <traci_server>
-        <remote-port value="56217"/>
+        <remote-port value="51770"/>
     </traci_server>
 
     <random_number>
@@ -45,14 +45,14 @@
 -->
 
 <statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
-    <performance clockBegin="867254.04" clockEnd="867961.32" clockDuration="707.28" traciDuration="371.26" realTimeFactor="15.27" vehicleUpdatesPerSecond="9652.85" personUpdatesPerSecond="18008.25" begin="25200.00" end="36000.00" duration="10800.00"/>
-    <vehicles loaded="21351" inserted="15440" running="820" waiting="3504"/>
+    <performance clockBegin="287591.84" clockEnd="287947.32" clockDuration="355.48" traciDuration="94.14" realTimeFactor="30.38" vehicleUpdatesPerSecond="19667.87" personUpdatesPerSecond="38274.16" begin="25200.00" end="36000.00" duration="10800.00"/>
+    <vehicles loaded="21347" inserted="15416" running="846" waiting="3528"/>
     <teleports total="0" jam="0" yield="0" wrongLane="0"/>
-    <safety collisions="949" emergencyStops="0" emergencyBraking="1"/>
-    <persons loaded="52175" running="2098" jammed="1"/>
+    <safety collisions="996" emergencyStops="0" emergencyBraking="5"/>
+    <persons loaded="53199" running="2103" jammed="5"/>
     <personTeleports total="0" abortWait="0" wrongDest="0"/>
-    <vehicleTripStatistics count="14620" routeLength="1718.53" speed="4.86" duration="431.84" waitingTime="150.12" timeLoss="251.37" departDelay="622.14" departDelayWaiting="-1.00" totalTravelTime="6313491.00" totalDepartDelay="9095768.17"/>
-    <pedestrianStatistics number="4228" routeLength="400.51" duration="329.55" timeLoss="37.37"/>
-    <rideStatistics number="7333" waitingTime="3.37" routeLength="1483.22" duration="927.39" bus="7333" train="0" taxi="0" bike="0" aborted="0"/>
+    <vehicleTripStatistics count="14570" routeLength="1721.10" speed="4.79" duration="439.59" waitingTime="151.14" timeLoss="258.50" departDelay="630.38" departDelayWaiting="-1.00" totalTravelTime="6404808.00" totalDepartDelay="9184633.79"/>
+    <pedestrianStatistics number="5340" routeLength="429.25" duration="352.07" timeLoss="40.28"/>
+    <rideStatistics number="7986" waitingTime="7.75" routeLength="1448.14" duration="887.01" bus="7986" train="0" taxi="0" bike="0" aborted="0"/>
     <transportStatistics number="0"/>
 </statistics>

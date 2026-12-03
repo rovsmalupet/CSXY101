@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T07:48:45.649500+08:00 by Eclipse SUMO sumo 1.27.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\user\Desktop\THESIS\CSXY101\network/tagapo.net.xml"/>
+        <route-files value="C:\Users\user\Desktop\THESIS\CSXY101\demand\stops_1000\jeepneys_loaded.rou.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\stops_1000\passengers.rou.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\traffic.rou.xml"/>
+        <additional-files value="C:\Users\user\Desktop\THESIS\CSXY101\network\barangays.poly.xml,C:\Users\user\Desktop\THESIS\CSXY101\network\signals.add.xml,C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_1000_seed43\counts.add.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\stops_1000\jeepney_stops.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_1000_seed43\tripinfo.xml"/>
+        <stop-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_1000_seed43\stops.xml"/>
+        <statistic-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_1000_seed43\statistics.xml"/>
+    </output>
+
+    <time>
+        <begin value="25200"/>
+        <end value="36000"/>
+        <step-length value="1"/>
+    </time>
+
+    <processing>
+        <lateral-resolution value="0.4"/>
+        <ignore-junction-blocker value="60"/>
+        <collision.action value="warn"/>
+        <collision.check-junctions value="true"/>
+        <time-to-teleport value="-1"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="53679"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="43"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="287977.83" clockEnd="288375.81" clockDuration="397.98" traciDuration="105.68" realTimeFactor="27.14" vehicleUpdatesPerSecond="16514.44" personUpdatesPerSecond="34207.28" begin="25200.00" end="36000.00" duration="10800.00"/>
+    <vehicles loaded="21347" inserted="15300" running="838" waiting="3644"/>
+    <teleports total="0" jam="0" yield="0" wrongLane="0"/>
+    <safety collisions="969" emergencyStops="0" emergencyBraking="3"/>
+    <persons loaded="53199" running="2233" jammed="4"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="14462" routeLength="1719.59" speed="4.92" duration="418.36" waitingTime="140.62" timeLoss="236.66" departDelay="647.60" departDelayWaiting="-1.00" totalTravelTime="6050391.00" totalDepartDelay="9365605.55"/>
+    <pedestrianStatistics number="5769" routeLength="239.99" duration="198.28" timeLoss="23.16"/>
+    <rideStatistics number="8348" waitingTime="12.53" routeLength="1450.27" duration="880.45" bus="8348" train="0" taxi="0" bike="0" aborted="0"/>
+    <transportStatistics number="0"/>
+</statistics>
