@@ -65,6 +65,19 @@ python tools/run_all.py --spacings 200 400 600 800 1000 1200 1400 1600 1800 2000
 
 ## Change log (newest first)
 
+### 2026-12-03 08:56, Rovick: full run, flag-down and every 100 m to 1000 m, 3 seeds
+- `python tools/run_all.py --spacings 100 200 300 400 500 600 700 800 900 1000 --seeds 42 43 44 --jobs 9`
+  (27 new runs in 28 minutes; the sample runs were reused).
+- Four runs jammed (other vehicles finishing far below the usual ~13,000): flag-down seed 43, 100 m seed 42,
+  500 m seed 43, 1000 m seed 42. A jam leaves stuck vehicles out of the speed averages, so these runs look
+  faster. They are left out in `results/0700-1000/without_jammed_runs/` (table and graphs), which the
+  proposal doc uses. `results/0700-1000/optimal_check.csv` still has every run.
+- Without them: private vehicles 14.8 km/h with flag-down, 16.4-17.8 km/h with stops, rising slowly and
+  levelling off from about 700 m; jeepneys 10.1 against 11.9-15.6 km/h. Average walk in all under 680 m at
+  every spacing (387 m at 1000 m); passengers walking the whole way: 0 up to 300 m, 27 at 400 m, 352 at 1000 m.
+- The doc's "Initial Run" section (written by a group member) concludes about 400 m is optimal; the full
+  run's "Research question 2" bullet gives the trade-off. The group still has to decide on one conclusion.
+
 ### 2026-12-03 08:10, Rovick: sample run results (`results/0700-1000/`)
 Flag-down and stops every 200, 1000 and 2000 m, 07:00-10:00, seeds 42 and 43 (8 runs, 22 minutes with
 `--jobs 4`). Means of the two seeds; graphs in `results/0700-1000/graph_*.png`.
