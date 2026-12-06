@@ -50,6 +50,9 @@ def main():
     ap.add_argument("--spacings", type=int, nargs="+", default=list(range(100, 2001, 100)),
                     help="designated-stop spacings in metres (default 100 200 ... 2000)")
     ap.add_argument("--seeds", type=int, nargs="+", default=[42], help="SUMO seeds (default 42)")
+    ap.add_argument("--traffic-scale", type=float, default=1.0,
+                    help="times the counted traffic, e.g. 1.5 for the stress scenario (default 1); "
+                         "results go to a folder of their own, e.g. results/0700-1000_traffic_x1.5/")
     ap.add_argument("--no-flagdown", action="store_true", help="skip the flag-down runs")
     ap.add_argument("--jobs", type=int, default=4, help="simulations at once, one CPU core and about 0.4 GB each "
                                                         "(default 4; 1 = one after another)")
@@ -57,6 +60,8 @@ def main():
 
     whole = args.begin in ("0", "0:00") and args.end in ("24:00", "86400")
     label = "whole_day" if whole else f"{args.begin.replace(':', '').zfill(4)}-{args.end.replace(':', '').zfill(4)}"
+    if args.traffic_scale != 1:
+        label += f"_traffic_x{args.traffic_scale:g}"
     folder = HERE / "results" / label
     folder.mkdir(parents=True, exist_ok=True)
     runs = [(seed, s) for seed in args.seeds for s in ([None] if not args.no_flagdown else []) + args.spacings]
@@ -68,6 +73,8 @@ def main():
         d = make_stops.stops_dir(spacing)
         if not all((d / f).exists() for f in ("passengers.rou.xml", "jeepneys_loaded.rou.xml", "jeepney_stops.add.xml")):
             make_stops.main(spacing)
+    import scale_traffic                                 # the heavier traffic too, once, before the runs
+    scale_traffic.make(args.traffic_scale)
 
     def name_of(seed, spacing):
         return f"{'flagdown' if spacing is None else f'spacing_{spacing:04d}'}_seed{seed}"
@@ -83,7 +90,8 @@ def main():
             shutil.rmtree(out)
         out.mkdir(parents=True)
         cmd = [sys.executable, str(HERE / "run.py"), "--nogui", "--begin", args.begin, "--end", args.end,
-               "--output", str(out), "--seed", str(seed)] + ([] if spacing is None else ["--spacing", str(spacing)])
+               "--output", str(out), "--seed", str(seed),
+               "--traffic-scale", str(args.traffic_scale)] + ([] if spacing is None else ["--spacing", str(spacing)])
         with open(out / "run_all.log", "w", encoding="utf-8") as log:
             code = subprocess.run(cmd, cwd=HERE, stdout=log, stderr=subprocess.STDOUT).returncode
         if code == 0:

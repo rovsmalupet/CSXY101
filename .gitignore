@@ -9,3 +9,11 @@ __pycache__/
 
 # designated-stop files: run.py --spacing N makes them
 demand/stops_*/
+
+# made by tools/scale_traffic.py and tools/parameter_search.py
+demand/traffic_x*.rou.xml
+demand/offroad_walk.json
+
+# local backups
+_backup_old_stops/
+results/_old_tripinfo_seed42/

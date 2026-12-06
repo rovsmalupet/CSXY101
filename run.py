@@ -60,6 +60,7 @@ sys.path.insert(0, str(HERE / "tools"))
 from make_demand import (JEEPNEYS, LOADED, NET, PASSENGERS, STOP_S, TRAFFIC, kerb, load_counts,  # noqa: E402
                          road_lane, site_edges)
 import make_stops  # noqa: E402
+import scale_traffic  # noqa: E402
 
 CONFIG = HERE / "jeepney.sumocfg"
 POLY = HERE / "network" / "barangays.poly.xml"
@@ -368,7 +369,7 @@ def write_loops(net, sites):
     (OUTPUT / "counts.add.xml").write_text("\n".join(xml) + "\n", encoding="utf-8")
 
 
-def run(gui, end, log, traffic, sumo_args, begin=0, spacing=None):
+def run(gui, end, log, traffic, sumo_args, begin=0, spacing=None, traffic_scale=1.0):
     OUTPUT.mkdir(parents=True, exist_ok=True)
     passengers, loaded, extra = PASSENGERS, LOADED, []
     if spacing:                                      # designated stops every `spacing` m
@@ -381,7 +382,7 @@ def run(gui, end, log, traffic, sumo_args, begin=0, spacing=None):
     net = sumolib.net.readNet(str(NET))
     sites = load_counts()
     write_loops(net, sites)
-    routes = [loaded, passengers] + ([TRAFFIC] if traffic else [])
+    routes = [loaded, passengers] + ([scale_traffic.make(traffic_scale)] if traffic else [])
     cmd = [sumolib.checkBinary("sumo-gui" if gui else "sumo"), "-c", str(CONFIG),
            "--route-files", ",".join(str(f) for f in routes),
            "--additional-files", ",".join(str(f) for f in [POLY, SIGNALS, OUTPUT / "counts.add.xml"] + extra),
@@ -394,7 +395,7 @@ def run(gui, end, log, traffic, sumo_args, begin=0, spacing=None):
     controller = FlagDown(net, log, passengers, loaded, stops=bool(spacing))
     behaviour = f"designated stops every {spacing:g} m" if spacing else "flag-down"
     print(f"Starting {'sumo-gui' if gui else 'SUMO'} ({behaviour}), {clock(begin)} until {clock(end)}"
-          f"{', with the counted traffic' if traffic else ', without other traffic'}. "
+          f"{(', with the counted traffic' + (f' x {traffic_scale:g}' if traffic_scale != 1 else '')) if traffic else ', without other traffic'}. "
           "SUMO's messages go to output/sumo.log", flush=True)
     started = time.time()
     port = sumolib.miscutils.getFreeSocketPort()
@@ -428,7 +429,7 @@ def run(gui, end, log, traffic, sumo_args, begin=0, spacing=None):
     log_text = (OUTPUT / "sumo.log").read_text(encoding="utf-8", errors="replace")
     summary.update(sumo_warnings=log_text.count("Warning:"), ended=clock(t) if t is not None else "closed early",
                    run_time_s=round(time.time() - started), traffic=traffic, behaviour=behaviour,
-                   spacing_m=spacing)
+                   spacing_m=spacing, traffic_scale=traffic_scale if traffic else None)
     (OUTPUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
 
@@ -690,6 +691,8 @@ def main():
     ap.add_argument("--no-traffic", action="store_true", help="without the counted cars, motorcycles, buses and trucks")
     ap.add_argument("--spacing", type=float, default=None,
                     help="designated stops every this many metres (e.g. 300) instead of flag-down")
+    ap.add_argument("--traffic-scale", type=float, default=1.0,
+                    help="times the counted traffic, e.g. 1.5 for the stress scenario (default 1: as counted)")
     ap.add_argument("--output", default=None, help="write the run's files to this folder (default output/)")
     args, sumo_args = ap.parse_known_args()
     if args.output:                                  # several runs at once each need their own folder
@@ -697,7 +700,8 @@ def main():
         OUTPUT = Path(args.output).resolve()
     if args.end <= args.begin:
         ap.error("--end must be after --begin")
-    table(run(not args.nogui, args.end, args.log, not args.no_traffic, sumo_args, args.begin, args.spacing))
+    table(run(not args.nogui, args.end, args.log, not args.no_traffic, sumo_args, args.begin, args.spacing,
+              args.traffic_scale))
 
 
 if __name__ == "__main__":

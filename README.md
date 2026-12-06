@@ -25,6 +25,7 @@ python run.py --nogui       # no window: prints the results at the end
 - `--begin 6:30` starts at another time; `--end 9:30` (or seconds, `--end 34200`) stops at another.
 - `--log` prints every flag-down, boarding and drop-off.
 - `--no-traffic` leaves out the other traffic (much faster).
+- `--traffic-scale 1.5` runs with 1.5 times the other traffic (the stress scenario: `tools/scale_traffic.py` copies about half the vehicles into `demand/traffic_x1.5.rou.xml`; jeepneys and passengers stay the same). `tools/run_all.py --traffic-scale 1.5` puts those results in `results/0700-1000_traffic_x1.5/`.
 - In sumo-gui, vehicles are drawn twice their size and passengers four times, so you can see them. Jeepneys are yellow, passengers light blue, motorcycles cyan, cars grey, buses blue and trucks brown.
 - Each run writes `output/`:
   - `tripinfo.xml`: every vehicle's trip, and every passenger's walks, wait and ride;
