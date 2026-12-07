@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07T02:33:41.580266+08:00 by Eclipse SUMO sumo 1.27.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network/tagapo.net.xml"/>
+        <route-files value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\stops_100\jeepneys_loaded.rou.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\stops_100\passengers.rou.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\traffic.rou.xml"/>
+        <additional-files value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network\barangays.poly.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network\signals.add.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\spacing_0100_seed66\counts.add.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\stops_100\jeepney_stops.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\spacing_0100_seed66\tripinfo.xml"/>
+        <stop-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\spacing_0100_seed66\stops.xml"/>
+        <statistic-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\spacing_0100_seed66\statistics.xml"/>
+    </output>
+
+    <time>
+        <begin value="25200"/>
+        <end value="36000"/>
+        <step-length value="1"/>
+    </time>
+
+    <processing>
+        <lateral-resolution value="0.4"/>
+        <ignore-junction-blocker value="60"/>
+        <collision.action value="warn"/>
+        <collision.check-junctions value="true"/>
+        <time-to-teleport value="-1"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="64893"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="66"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="1207216.06" clockEnd="1209018.12" clockDuration="1802.07" traciDuration="337.25" realTimeFactor="5.99" vehicleUpdatesPerSecond="4864.79" personUpdatesPerSecond="8496.81" begin="25200.00" end="36000.00" duration="10800.00"/>
+    <vehicles loaded="21347" inserted="14254" running="1209" waiting="4690"/>
+    <teleports total="0" jam="0" yield="0" wrongLane="0"/>
+    <safety collisions="986" emergencyStops="0" emergencyBraking="5"/>
+    <persons loaded="53199" running="2967" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="13045" routeLength="1689.62" speed="4.44" duration="451.29" waitingTime="164.36" timeLoss="273.88" departDelay="703.68" departDelayWaiting="-1.00" totalTravelTime="5887035.00" totalDepartDelay="9179472.68"/>
+    <pedestrianStatistics number="5629" routeLength="30.17" duration="25.06" timeLoss="3.18"/>
+    <rideStatistics number="7965" waitingTime="18.44" routeLength="1360.84" duration="957.09" bus="7965" train="0" taxi="0" bike="0" aborted="0"/>
+    <transportStatistics number="0"/>
+</statistics>

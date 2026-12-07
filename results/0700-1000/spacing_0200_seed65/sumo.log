@@ -1,0 +1,448 @@
+Warning: At actuated tlLogic '5305514384', actuated phase 5 has no controlling detector.
+Warning: Vehicle 'motorcycle_8367'; junction collision with vehicle 'motorcycle_8266', lane=':cluster_5185052119_6073814520_8317480751_8318493517_39_0', gap=-1.00, latGap=0.00, time=25298.00, stage=move.
+Warning: Vehicle 'car_8344'; junction collision with vehicle 'car_8301', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25333.00, stage=move.
+Warning: Vehicle 'motorcycle_8375'; junction collision with vehicle 'car_8301', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25339.00, stage=move.
+Warning: Vehicle 'motorcycle_8315'; junction collision with vehicle 'motorcycle_8343', lane=':3239033059_7_0', gap=-1.00, latGap=0.00, time=25440.00, stage=move.
+Warning: Vehicle 'motorcycle_8497'; junction collision with vehicle 'motorcycle_8407', lane=':cluster_5185052119_6073814520_8317480751_8318493517_8_0', gap=-1.00, latGap=0.00, time=25443.00, stage=move.
+Warning: Vehicle 'motorcycle_8497'; side collision with vehicle 'motorcycle_8467', lane=':cluster_5185052119_6073814520_8317480751_8318493517_8_0', gap=-1.00, latGap=0.00, time=25443.00, stage=laneChange.
+Warning: Vehicle 'motorcycle_8479'; junction collision with vehicle 'car_8449', lane=':cluster_10773658604_5185052120_4_0', gap=-1.00, latGap=0.00, time=25450.00, stage=move.
+Warning: Vehicle 'car_8347'; junction collision with vehicle 'motorcycle_8337', lane=':3239033059_7_0', gap=-1.00, latGap=0.00, time=25461.00, stage=move.
+Warning: Vehicle 'motorcycle_8407'; junction collision with vehicle 'motorcycle_8563', lane=':3239033059_0_1', gap=-1.00, latGap=0.00, time=25461.00, stage=move.
+Warning: Vehicle 'motorcycle_8438'; junction collision with vehicle 'motorcycle_8676', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=25507.00, stage=move.
+Warning: Vehicle 'truck_8342'; junction collision with vehicle 'RIZ-FRS_S.85', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=25530.00, stage=move.
+Warning: Vehicle 'bus_8354'; junction collision with vehicle 'RIZ-FRS_S.85', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=25534.00, stage=move.
+Warning: Vehicle 'car_8685'; junction collision with vehicle 'car_8466', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25560.00, stage=move.
+Warning: Vehicle 'car_8501'; junction collision with vehicle 'car_8685', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=25564.00, stage=move.
+Warning: Vehicle 'motorcycle_8557'; junction collision with vehicle 'car_8501', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25580.00, stage=move.
+Warning: Vehicle 'car_8597'; junction collision with vehicle 'car_8445', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=25584.00, stage=move.
+Warning: Vehicle 'car_8566'; junction collision with vehicle 'car_8445', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=25586.00, stage=move.
+Warning: Vehicle 'motorcycle_8781'; junction collision with vehicle 'car_8476', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=25627.00, stage=move.
+Warning: Vehicle 'motorcycle_8720'; junction collision with vehicle 'motorcycle_8781', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=25643.00, stage=move.
+Warning: Vehicle 'car_8773'; junction collision with vehicle 'truck_8637', lane=':cluster_10773658604_5185052120_18_0', gap=-1.00, latGap=0.00, time=25654.00, stage=move.
+Warning: Vehicle 'car_8818'; collision with vehicle 'RIZ-N1_N.84', lane='-156424420#9_1', gap=-1.91, latGap=-0.60, time=25661.00, stage=move.
+Warning: Vehicle 'car_8818'; collision with vehicle 'motorcycle_8577', lane='-156424420#9_1', gap=-2.36, latGap=-0.45, time=25665.00, stage=move.
+Warning: Vehicle 'car_8818'; collision with vehicle 'motorcycle_8621', lane='-156424420#9_1', gap=-2.72, latGap=-0.30, time=25667.00, stage=move.
+Warning: Vehicle 'car_8818'; collision with vehicle 'motorcycle_8654', lane='-156424420#9_1', gap=-1.41, latGap=-0.30, time=25669.00, stage=move.
+Warning: Vehicle 'car_8543'; junction collision with vehicle 'car_8697', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=25688.00, stage=move.
+Warning: Vehicle 'car_8801'; junction collision with vehicle 'car_8543', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=25694.00, stage=move.
+Warning: Vehicle 'car_8738'; junction collision with vehicle 'RIZ-N1_S.85', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=25699.00, stage=move.
+Warning: Vehicle 'truck_8540'; junction collision with vehicle 'RIZ-N1_S.85', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=25702.00, stage=move.
+Warning: Vehicle 'motorcycle_8897'; junction collision with vehicle 'motorcycle_8993', lane=':cluster_5185052119_6073814520_8317480751_8318493517_17_0', gap=-1.00, latGap=0.00, time=25718.00, stage=move.
+Warning: Vehicle 'car_8639'; junction collision with vehicle 'car_8904', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25748.00, stage=move.
+Warning: Vehicle 'car_8690'; junction collision with vehicle 'motorcycle_8784', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25806.00, stage=move.
+Warning: Vehicle 'car_8684'; junction collision with vehicle 'car_8743', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=25807.00, stage=move.
+Warning: Vehicle 'truck_8739'; junction collision with vehicle 'car_8684', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=25812.00, stage=move.
+Warning: Vehicle 'car_8929'; junction collision with vehicle 'car_8639', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=25816.00, stage=move.
+Warning: Vehicle 'car_8684'; junction collision with vehicle 'car_8746', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=25816.00, stage=move.
+Warning: Vehicle 'motorcycle_8955'; junction collision with vehicle 'car_8639', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=25818.00, stage=move.
+Warning: Vehicle 'car_8758'; junction collision with vehicle 'car_8684', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=25818.00, stage=move.
+Warning: Vehicle 'car_8697'; junction collision with vehicle 'car_8746', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=25820.00, stage=move.
+Warning: Vehicle 'car_8746'; junction collision with vehicle 'motorcycle_8784', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25820.00, stage=move.
+Warning: Vehicle 'car_8639'; junction collision with vehicle 'truck_8938', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=25824.00, stage=move.
+Warning: Vehicle 'car_8771'; junction collision with vehicle 'car_8801', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25868.00, stage=move.
+Warning: Vehicle 'truck_8587'; junction collision with vehicle 'RIZ-FRS_S.86', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=25869.00, stage=move.
+Warning: Vehicle 'motorcycle_8867'; junction collision with vehicle 'car_8853', lane=':cluster_10773658604_5185052120_7_0', gap=-1.00, latGap=0.00, time=25874.00, stage=move.
+Warning: Vehicle 'bus_8605'; junction collision with vehicle 'RIZ-FRS_S.86', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=25874.00, stage=move.
+Warning: Vehicle 'car_8801'; junction collision with vehicle 'truck_8789', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=25875.00, stage=move.
+Warning: Vehicle 'car_8935'; junction collision with vehicle 'RIZ-FRS_S.86', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=25877.00, stage=move.
+Warning: Vehicle 'car_8841'; junction collision with vehicle 'car_8801', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25877.00, stage=move.
+Warning: Vehicle 'motorcycle_9083'; junction collision with vehicle 'car_8743', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=25880.00, stage=move.
+Warning: Vehicle 'RIZ-FRS_S.86'; junction collision with vehicle 'car_8838', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=25880.00, stage=move.
+Warning: Vehicle 'motorcycle_8770'; junction collision with vehicle 'car_8743', lane=':3239033059_0_1', gap=-1.00, latGap=0.00, time=25882.00, stage=move.
+Warning: Vehicle 'motorcycle_9075'; junction collision with vehicle 'car_8743', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=25882.00, stage=move.
+Warning: Vehicle 'car_9142'; junction collision with vehicle 'RIZ-FRS_S.86', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=25882.00, stage=move.
+Warning: Vehicle 'motorcycle_8652'; junction collision with vehicle 'RIZ-FRS_S.86', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=25887.00, stage=move.
+Warning: Vehicle 'motorcycle_9294'; junction collision with vehicle 'RIZ-FRS_S.86', lane=':5305514384_5_1', gap=-1.00, latGap=0.00, time=25891.00, stage=move.
+Warning: Person 'N1_S.424_r8' is jammed on edge ':cluster_5185052119_6073814520_8317480751_8318493517_c1', time=25920.00.
+Warning: Vehicle 'motorcycle_8902'; junction collision with vehicle 'motorcycle_8864', lane=':cluster_10773658604_5185052120_13_0', gap=-1.00, latGap=0.00, time=25920.00, stage=move.
+Warning: Vehicle 'motorcycle_8821'; junction collision with vehicle 'car_8765', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25930.00, stage=move.
+Warning: Vehicle 'car_8841'; junction collision with vehicle 'motorcycle_9111', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=25944.00, stage=move.
+Warning: Vehicle 'motorcycle_9379'; junction collision with vehicle 'car_9313', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=25984.00, stage=move.
+Warning: Vehicle 'car_8940'; junction collision with vehicle 'motorcycle_9083', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25987.00, stage=move.
+Warning: Vehicle 'car_8940'; junction collision with vehicle 'motorcycle_8980', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=25987.00, stage=move.
+Warning: Vehicle 'car_9238'; junction collision with vehicle 'RIZ-N1_S.86', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26006.00, stage=move.
+Warning: Vehicle 'bus_8669'; junction collision with vehicle 'RIZ-N1_S.86', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26008.00, stage=move.
+Warning: Vehicle 'motorcycle_8909'; junction collision with vehicle 'motorcycle_9379', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26011.00, stage=move.
+Warning: Vehicle 'motorcycle_9075'; side collision with vehicle 'motorcycle_9379', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=26011.00, stage=laneChange.
+Warning: Vehicle 'car_9625'; junction collision with vehicle 'bus_8916', lane=':cluster_10773658604_5185052120_25_0', gap=-1.00, latGap=0.00, time=26023.00, stage=move.
+Warning: Vehicle 'car_8996'; junction collision with vehicle 'car_9625', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=26044.00, stage=move.
+Warning: Vehicle 'motorcycle_8945'; junction collision with vehicle 'car_8996', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26045.00, stage=move.
+Warning: Vehicle 'car_8996'; junction collision with vehicle 'car_8923', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=26048.00, stage=move.
+Warning: Vehicle 'truck_8934'; junction collision with vehicle 'car_8996', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26052.00, stage=move.
+Warning: Vehicle 'motorcycle_9667'; junction collision with vehicle 'car_8948', lane=':cluster_10773658604_5185052120_11_0', gap=-1.00, latGap=0.00, time=26070.00, stage=move.
+Warning: Vehicle 'car_9570'; junction collision with vehicle 'car_9302', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=26105.00, stage=move.
+Warning: Vehicle 'car_9004'; junction collision with vehicle 'car_8957', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=26107.00, stage=move.
+Warning: Vehicle 'car_9396'; side collision with vehicle 'car_9570', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=26107.00, stage=laneChange.
+Warning: Vehicle 'motorcycle_9470'; junction collision with vehicle 'car_9570', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=26112.00, stage=move.
+Warning: Vehicle 'bus_8981'; junction collision with vehicle 'car_9004', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=26130.00, stage=move.
+Warning: Vehicle 'motorcycle_9037'; side collision with vehicle 'motorcycle_9460', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=26162.00, stage=laneChange.
+Warning: Vehicle 'motorcycle_9039'; junction collision with vehicle 'car_9742', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=26163.00, stage=move.
+Warning: Vehicle 'motorcycle_9051'; junction collision with vehicle 'car_9742', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=26163.00, stage=move.
+Warning: Vehicle 'truck_8789'; junction collision with vehicle 'RIZ-FRS_S.87', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26177.00, stage=move.
+Warning: Vehicle 'RIZ-FRS_S.87'; junction collision with vehicle 'bus_8858', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=26181.00, stage=move.
+Warning: Vehicle 'truck_8987'; junction collision with vehicle 'motorcycle_9181', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26185.00, stage=move.
+Warning: Vehicle 'car_9012'; junction collision with vehicle 'motorcycle_9181', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26187.00, stage=move.
+Warning: Vehicle 'motorcycle_9535'; junction collision with vehicle 'RIZ-FRS_S.87', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26188.00, stage=move.
+Warning: Vehicle 'car_9042'; junction collision with vehicle 'motorcycle_9181', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26189.00, stage=move.
+Warning: Vehicle 'motorcycle_8848'; junction collision with vehicle 'RIZ-FRS_S.87', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26195.00, stage=move.
+Warning: Vehicle 'truck_8884'; junction collision with vehicle 'RIZ-FRS_S.87', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26198.00, stage=move.
+Warning: Vehicle 'car_9645'; side collision with vehicle 'RIZ-FRS_S.87', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26200.00, stage=laneChange.
+Warning: Person 'N1_S.428_r6' is jammed on edge ':cluster_5185052119_6073814520_8317480751_8318493517_c1', time=26220.00.
+Warning: Vehicle 'motorcycle_9137'; junction collision with vehicle 'motorcycle_9070', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=26220.00, stage=move.
+Warning: Vehicle 'car_9320'; junction collision with vehicle 'car_9044', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=26231.00, stage=move.
+Warning: Vehicle 'motorcycle_9108'; junction collision with vehicle 'car_9320', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=26233.00, stage=move.
+Warning: Vehicle 'RIZ-N1_S.87'; junction collision with vehicle 'car_10092', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=26282.00, stage=move.
+Warning: Vehicle 'car_9044'; junction collision with vehicle 'car_9577', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=26283.00, stage=move.
+Warning: Vehicle 'car_9593'; junction collision with vehicle 'car_9044', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=26285.00, stage=move.
+Warning: Vehicle 'car_9695'; junction collision with vehicle 'car_9044', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=26287.00, stage=move.
+Warning: Vehicle 'car_8986'; junction collision with vehicle 'RIZ-N1_S.87', lane=':5305514384_3_0', gap=-1.00, latGap=0.00, time=26288.00, stage=move.
+Warning: Vehicle 'motorcycle_9579'; junction collision with vehicle 'motorcycle_9693', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=26374.00, stage=move.
+Warning: Vehicle 'car_8959'; junction collision with vehicle 'car_9497', lane=':cluster_5185052119_6073814520_8317480751_8318493517_3_0', gap=-1.00, latGap=0.00, time=26379.00, stage=move.
+Warning: Vehicle 'car_9630'; junction collision with vehicle 'motorcycle_9670', lane=':cluster_10773658604_5185052120_13_0', gap=-1.00, latGap=0.00, time=26406.00, stage=move.
+Warning: Vehicle 'car_10345'; junction collision with vehicle 'car_9240', lane=':3239033059_5_0', gap=-1.00, latGap=0.00, time=26433.00, stage=move.
+Warning: Vehicle 'motorcycle_9780'; junction collision with vehicle 'motorcycle_9296', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=26463.00, stage=move.
+Warning: Vehicle 'motorcycle_9286'; junction collision with vehicle 'car_9955', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=26466.00, stage=move.
+Warning: Vehicle 'motorcycle_9332'; junction collision with vehicle 'motorcycle_9780', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26468.00, stage=move.
+Warning: Vehicle 'motorcycle_9286'; junction collision with vehicle 'motorcycle_9780', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26470.00, stage=move.
+Warning: Vehicle 'motorcycle_9855'; side collision with vehicle 'car_9593', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=26517.00, stage=laneChange.
+Warning: Vehicle 'car_9339'; junction collision with vehicle 'car_9695', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26527.00, stage=move.
+Warning: Vehicle 'motorcycle_9326'; junction collision with vehicle 'car_9695', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26529.00, stage=move.
+Warning: Vehicle 'motorcycle_9345'; junction collision with vehicle 'car_9695', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26531.00, stage=move.
+Warning: Vehicle 'motorcycle_9368'; junction collision with vehicle 'car_9695', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26535.00, stage=move.
+Warning: Vehicle 'car_9339'; junction collision with vehicle 'car_9998', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=26539.00, stage=move.
+Warning: Vehicle 'motorcycle_9375'; junction collision with vehicle 'car_9695', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26539.00, stage=move.
+Warning: Vehicle 'motorcycle_9996'; junction collision with vehicle 'car_9339', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=26543.00, stage=move.
+Warning: Vehicle 'car_9777' performs emergency braking on lane '899861031#1_1' with decel=9.00, wished=4.50, severity=1.00, time=26544.00.
+Warning: Vehicle 'motorcycle_9434'; junction collision with vehicle 'motorcycle_9326', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=26580.00, stage=move.
+Warning: Vehicle 'car_9364'; junction collision with vehicle 'car_9637', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=26593.00, stage=move.
+Warning: Vehicle 'motorcycle_9405'; junction collision with vehicle 'car_9796', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26595.00, stage=move.
+Warning: Vehicle 'car_9364'; junction collision with vehicle 'car_9796', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26597.00, stage=move.
+Warning: Vehicle 'car_9418'; junction collision with vehicle 'car_9796', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26599.00, stage=move.
+Warning: Vehicle 'motorcycle_10252'; junction collision with vehicle 'motorcycle_10484', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=26602.00, stage=move.
+Warning: Vehicle 'motorcycle_10168'; junction collision with vehicle 'motorcycle_10484', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=26603.00, stage=move.
+Warning: Vehicle 'bus_9424'; junction collision with vehicle 'car_9796', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26603.00, stage=move.
+Warning: Vehicle 'car_9637'; junction collision with vehicle 'car_9441', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=26605.00, stage=move.
+Warning: Vehicle 'motorcycle_9427'; junction collision with vehicle 'car_9796', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26607.00, stage=move.
+Warning: Vehicle 'car_9441'; junction collision with vehicle 'car_9796', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26610.00, stage=move.
+Warning: Vehicle 'car_9956'; junction collision with vehicle 'car_9489', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=26657.00, stage=move.
+Warning: Vehicle 'car_9998'; junction collision with vehicle 'truck_9485', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=26659.00, stage=move.
+Warning: Vehicle 'car_9441'; junction collision with vehicle 'bus_10164', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=26661.00, stage=move.
+Warning: Vehicle 'motorcycle_10200'; junction collision with vehicle 'car_9441', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=26664.00, stage=move.
+Warning: Vehicle 'car_10798' collision with person 'p4484', lane=':cluster_5185052119_6073814520_8317480751_8318493517_30_0', time=26707.00, stage=events.
+Warning: Vehicle 'car_9500'; junction collision with vehicle 'motorcycle_10515', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=26709.00, stage=move.
+Warning: Vehicle 'motorcycle_9549'; junction collision with vehicle 'motorcycle_10515', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=26713.00, stage=move.
+Warning: Vehicle 'car_10710'; junction collision with vehicle 'car_9500', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=26714.00, stage=move.
+Warning: Vehicle 'car_9540'; junction collision with vehicle 'motorcycle_10515', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=26716.00, stage=move.
+Warning: Vehicle 'motorcycle_9534'; side collision with vehicle 'motorcycle_9526', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26720.00, stage=laneChange.
+Warning: Vehicle 'motorcycle_9534'; junction collision with vehicle 'car_10710', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26722.00, stage=move.
+Warning: Vehicle 'car_9540'; junction collision with vehicle 'car_10710', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26728.00, stage=move.
+Warning: Vehicle 'motorcycle_10836'; junction collision with vehicle 'car_10407', lane=':3239033059_4_0', gap=-1.00, latGap=0.00, time=26731.00, stage=move.
+Warning: Vehicle 'motorcycle_9753' collision with person 'p4484', lane=':cluster_10773658604_5185052120_21_0', time=26764.00, stage=move.
+Warning: Vehicle 'motorcycle_9549'; junction collision with vehicle 'motorcycle_9534', lane=':3239033059_0_1', gap=-1.00, latGap=0.00, time=26765.00, stage=move.
+Warning: Vehicle 'motorcycle_10179'; junction collision with vehicle 'bus_9554', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=26771.00, stage=move.
+Warning: Vehicle 'motorcycle_10237'; junction collision with vehicle 'motorcycle_10740', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=26775.00, stage=move.
+Warning: Vehicle 'motorcycle_9595'; junction collision with vehicle 'motorcycle_10179', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26776.00, stage=move.
+Warning: Vehicle 'motorcycle_9576'; junction collision with vehicle 'motorcycle_10179', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26782.00, stage=move.
+Warning: Vehicle 'motorcycle_9561'; junction collision with vehicle 'motorcycle_10179', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26784.00, stage=move.
+Warning: Vehicle 'car_9540'; junction collision with vehicle 'car_10405', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=26785.00, stage=move.
+Warning: Vehicle 'RIZ-FRS_S.89'; junction collision with vehicle 'motorcycle_10872', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=26792.00, stage=move.
+Warning: Vehicle 'bus_9362'; junction collision with vehicle 'RIZ-FRS_S.89', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26793.00, stage=move.
+Warning: Vehicle 'car_10540'; junction collision with vehicle 'RIZ-FRS_S.89', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26796.00, stage=move.
+Warning: Vehicle 'motorcycle_9393'; junction collision with vehicle 'RIZ-FRS_S.89', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26798.00, stage=move.
+Warning: Vehicle 'car_9364'; junction collision with vehicle 'RIZ-FRS_S.89', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26819.00, stage=move.
+Warning: Vehicle 'RIZ-FRS_S.89'; junction collision with vehicle 'bus_9424', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=26826.00, stage=move.
+Warning: Vehicle 'car_10272'; junction collision with vehicle 'car_9608', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=26830.00, stage=move.
+Warning: Vehicle 'car_10488'; junction collision with vehicle 'car_10773', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=26833.00, stage=move.
+Warning: Vehicle 'car_10315'; junction collision with vehicle 'motorcycle_10926', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=26834.00, stage=move.
+Warning: Vehicle 'motorcycle_10491'; junction collision with vehicle 'motorcycle_10926', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=26844.00, stage=move.
+Warning: Vehicle 'motorcycle_9686'; junction collision with vehicle 'motorcycle_10066', lane=':cluster_10773658604_5185052120_5_0', gap=-1.00, latGap=0.00, time=26892.00, stage=move.
+Warning: Vehicle 'motorcycle_10034' collision with person 'p4524', lane=':cluster_5185052119_6073814520_8317480751_8318493517_30_0', time=26903.00, stage=move.
+Warning: Vehicle 'car_10392'; junction collision with vehicle 'truck_9685', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=26948.00, stage=move.
+Warning: Vehicle 'car_10392'; junction collision with vehicle 'motorcycle_9744', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=26950.00, stage=move.
+Warning: Vehicle 'bus_9677'; junction collision with vehicle 'car_10392', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=26953.00, stage=move.
+Warning: Vehicle 'motorcycle_10715'; junction collision with vehicle 'motorcycle_10609', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_0', gap=-1.00, latGap=0.00, time=26960.00, stage=move.
+Warning: Vehicle 'bus_9490'; junction collision with vehicle 'RIZ-N1_S.89', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26970.00, stage=move.
+Warning: Vehicle 'motorcycle_11243'; junction collision with vehicle 'N1_S.443', lane=':3239033059_4_0', gap=-1.00, latGap=0.00, time=26971.00, stage=move.
+Warning: Vehicle 'motorcycle_9502'; junction collision with vehicle 'RIZ-N1_S.89', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26974.00, stage=move.
+Warning: Vehicle 'truck_9533'; junction collision with vehicle 'RIZ-N1_S.89', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26986.00, stage=move.
+Warning: Vehicle 'car_10976'; junction collision with vehicle 'RIZ-N1_S.89', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=26988.00, stage=move.
+Warning: Vehicle 'bus_9554'; junction collision with vehicle 'RIZ-N1_S.89', lane=':5305514384_3_0', gap=-1.00, latGap=0.00, time=26994.00, stage=move.
+Warning: Vehicle 'motorcycle_10549'; junction collision with vehicle 'motorcycle_10669', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=27000.00, stage=move.
+Warning: Vehicle 'car_9741'; junction collision with vehicle 'motorcycle_10674', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27011.00, stage=move.
+Warning: Vehicle 'car_10789'; junction collision with vehicle 'motorcycle_9732', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=27027.00, stage=move.
+Warning: Vehicle 'motorcycle_9846'; junction collision with vehicle 'car_9836', lane=':cluster_5185052119_6073814520_8317480751_8318493517_9_0', gap=-1.00, latGap=0.00, time=27070.00, stage=move.
+Warning: Vehicle 'motorcycle_10775'; junction collision with vehicle 'car_10586', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=27072.00, stage=move.
+Warning: Vehicle 'motorcycle_10900'; junction collision with vehicle 'motorcycle_11181', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=27081.00, stage=move.
+Warning: Vehicle 'bus_10859'; junction collision with vehicle 'motorcycle_11322', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=27085.00, stage=move.
+Warning: Vehicle 'motorcycle_9890'; junction collision with vehicle 'motorcycle_9875', lane=':cluster_5185052119_6073814520_8317480751_8318493517_8_0', gap=-1.00, latGap=0.00, time=27086.00, stage=move.
+Warning: Vehicle 'car_10592'; junction collision with vehicle 'car_9876', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=27129.00, stage=move.
+Warning: Vehicle 'motorcycle_11598'; side collision with vehicle 'motorcycle_11087', lane=':3239033059_13_0', gap=-1.00, latGap=0.00, time=27154.00, stage=laneChange.
+Warning: Vehicle 'motorcycle_9922'; junction collision with vehicle 'motorcycle_9931', lane=':3239033059_0_1', gap=-1.00, latGap=0.00, time=27180.00, stage=move.
+Warning: Vehicle 'car_9927'; junction collision with vehicle 'car_10696', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27189.00, stage=move.
+Warning: Vehicle 'bus_9925'; junction collision with vehicle 'car_10696', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27194.00, stage=move.
+Warning: Vehicle 'truck_9926'; junction collision with vehicle 'car_10696', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27196.00, stage=move.
+Warning: Vehicle 'motorcycle_10004'; junction collision with vehicle 'car_10696', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27202.00, stage=move.
+Warning: Vehicle 'motorcycle_10035'; junction collision with vehicle 'car_10696', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27205.00, stage=move.
+Warning: Vehicle 'car_9937'; junction collision with vehicle 'car_10696', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27207.00, stage=move.
+Warning: Vehicle 'car_10789'; junction collision with vehicle 'car_9937', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=27208.00, stage=move.
+Warning: Vehicle 'car_9962'; junction collision with vehicle 'car_10696', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27210.00, stage=move.
+Warning: Vehicle 'bus_9747'; junction collision with vehicle 'RIZ-N1_S.90', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=27222.00, stage=move.
+Warning: Vehicle 'motorcycle_9833'; junction collision with vehicle 'RIZ-N1_S.90', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=27231.00, stage=move.
+Warning: Vehicle 'RIZ-N1_S.90'; junction collision with vehicle 'bus_9806', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=27239.00, stage=move.
+Warning: Vehicle 'motorcycle_10054'; junction collision with vehicle 'car_10993', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27256.00, stage=move.
+Warning: Vehicle 'motorcycle_11510'; junction collision with vehicle 'motorcycle_11420', lane=':3239033059_0_1', gap=-1.00, latGap=0.00, time=27309.00, stage=move.
+Warning: Vehicle 'car_10905'; junction collision with vehicle 'truck_10032', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=27318.00, stage=move.
+Warning: Vehicle 'car_10040'; junction collision with vehicle 'car_11219', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=27320.00, stage=move.
+Warning: Vehicle 'car_11232'; junction collision with vehicle 'car_10040', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=27322.00, stage=move.
+Warning: Vehicle 'motorcycle_11109'; junction collision with vehicle 'car_10121', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=27333.00, stage=move.
+Warning: Vehicle 'motorcycle_11300'; junction collision with vehicle 'motorcycle_11383', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=27360.00, stage=move.
+Warning: Vehicle 'motorcycle_9974'; junction collision with vehicle 'RIZ-FRS_S.91', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=27365.00, stage=move.
+Warning: Vehicle 'motorcycle_9942'; side collision with vehicle 'RIZ-FRS_S.91', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=27367.00, stage=laneChange.
+Warning: Vehicle 'motorcycle_10133'; junction collision with vehicle 'car_10073', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=27376.00, stage=move.
+Warning: Vehicle 'motorcycle_10163'; junction collision with vehicle 'car_11219', lane=':cluster_5185052119_6073814520_8317480751_8318493517_9_0', gap=-1.00, latGap=0.00, time=27491.00, stage=move.
+Warning: Vehicle 'motorcycle_12042'; junction collision with vehicle 'car_10212', lane=':cluster_10773658604_5185052120_14_1', gap=-1.00, latGap=0.00, time=27500.00, stage=move.
+Warning: Vehicle 'car_12250'; junction collision with vehicle 'car_10137', lane=':3239033059_5_0', gap=-1.00, latGap=0.00, time=27515.00, stage=move.
+Warning: Vehicle 'RIZ-N1_S.91'; junction collision with vehicle 'motorcycle_12228', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=27530.00, stage=move.
+Warning: Vehicle 'car_11486'; junction collision with vehicle 'motorcycle_10300', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=27617.00, stage=move.
+Warning: Vehicle 'car_11486'; junction collision with vehicle 'motorcycle_10293', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=27617.00, stage=move.
+Warning: Vehicle 'car_10239'; junction collision with vehicle 'car_11686', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=27622.00, stage=move.
+Warning: Vehicle 'motorcycle_10347'; junction collision with vehicle 'car_11486', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27624.00, stage=move.
+Warning: Vehicle 'motorcycle_11813'; junction collision with vehicle 'car_10239', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=27624.00, stage=move.
+Warning: Vehicle 'car_11539'; junction collision with vehicle 'bus_10251', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=27626.00, stage=move.
+Warning: Vehicle 'car_10333'; junction collision with vehicle 'car_11690', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=27663.00, stage=move.
+Warning: Vehicle 'motorcycle_11782'; side collision with vehicle 'car_10346', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=27680.00, stage=laneChange.
+Warning: Vehicle 'RIZ-FRS_S.92'; junction collision with vehicle 'bus_10185', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=27683.00, stage=move.
+Warning: Vehicle 'car_12250'; junction collision with vehicle 'RIZ-FRS_S.92', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=27687.00, stage=move.
+Warning: Vehicle 'car_12232'; junction collision with vehicle 'RIZ-FRS_S.92', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=27699.00, stage=move.
+Warning: Vehicle 'motorcycle_10277'; junction collision with vehicle 'RIZ-FRS_S.92', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=27701.00, stage=move.
+Warning: Vehicle 'motorcycle_10428'; junction collision with vehicle 'car_12406', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27731.00, stage=move.
+Warning: Vehicle 'car_11877'; junction collision with vehicle 'motorcycle_12373', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=27743.00, stage=move.
+Warning: Vehicle 'car_11891'; junction collision with vehicle 'motorcycle_12373', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=27747.00, stage=move.
+Warning: Vehicle 'motorcycle_10422'; junction collision with vehicle 'motorcycle_11030', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_0', gap=-1.00, latGap=0.00, time=27780.00, stage=move.
+Warning: Vehicle 'motorcycle_10358'; junction collision with vehicle 'motorcycle_10428', lane=':3239033059_0_1', gap=-1.00, latGap=0.00, time=27780.00, stage=move.
+Warning: Vehicle 'car_11686'; junction collision with vehicle 'car_10391', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=27784.00, stage=move.
+Warning: Vehicle 'car_12461'; junction collision with vehicle 'car_11686', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27787.00, stage=move.
+Warning: Vehicle 'motorcycle_10412'; junction collision with vehicle 'car_11686', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27789.00, stage=move.
+Warning: Vehicle 'car_10416'; junction collision with vehicle 'car_11686', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27791.00, stage=move.
+Warning: Vehicle 'motorcycle_12383'; junction collision with vehicle 'car_10416', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=27792.00, stage=move.
+Warning: Vehicle 'motorcycle_12383'; junction collision with vehicle 'truck_10424', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=27803.00, stage=move.
+Warning: Vehicle 'car_11686'; junction collision with vehicle 'truck_10424', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=27803.00, stage=move.
+Warning: Vehicle 'car_12348'; junction collision with vehicle 'RIZ-N1_S.92', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=27826.00, stage=move.
+Warning: Vehicle 'motorcycle_10465'; junction collision with vehicle 'car_9968', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27840.00, stage=move.
+Warning: Vehicle 'motorcycle_12498'; junction collision with vehicle 'car_9968', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27842.00, stage=move.
+Warning: Vehicle 'car_10436'; junction collision with vehicle 'car_11021', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=27850.00, stage=move.
+Warning: Vehicle 'motorcycle_10446'; junction collision with vehicle 'car_12515', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27851.00, stage=move.
+Warning: Vehicle 'motorcycle_10499'; side collision with vehicle 'car_11021', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=27857.00, stage=laneChange.
+Warning: Vehicle 'motorcycle_10505'; side collision with vehicle 'car_11021', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=27859.00, stage=laneChange.
+Warning: Vehicle 'motorcycle_12808'; junction collision with vehicle 'bus_10496', lane=':cluster_10773658604_5185052120_2_0', gap=-1.00, latGap=0.00, time=27871.00, stage=move.
+Warning: Vehicle 'motorcycle_10499'; junction collision with vehicle 'car_11785', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27871.00, stage=move.
+Warning: Vehicle 'motorcycle_10524'; junction collision with vehicle 'motorcycle_10499', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=27900.00, stage=move.
+Warning: Vehicle 'motorcycle_10509'; junction collision with vehicle 'motorcycle_12808', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=27910.00, stage=move.
+Warning: Vehicle 'truck_10474'; junction collision with vehicle 'car_11891', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27911.00, stage=move.
+Warning: Vehicle 'car_11858'; junction collision with vehicle 'car_10519', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=27914.00, stage=move.
+Warning: Vehicle 'car_11858'; junction collision with vehicle 'motorcycle_10536', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=27918.00, stage=move.
+Warning: Vehicle 'motorcycle_12275'; junction collision with vehicle 'car_9704', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=27918.00, stage=move.
+Warning: Vehicle 'car_10519'; junction collision with vehicle 'car_11891', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27918.00, stage=move.
+Warning: Vehicle 'car_12153'; junction collision with vehicle 'car_9704', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=27921.00, stage=move.
+Warning: Vehicle 'motorcycle_10551'; junction collision with vehicle 'car_11891', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27921.00, stage=move.
+Warning: Vehicle 'car_11858'; junction collision with vehicle 'motorcycle_10632', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=27922.00, stage=move.
+Warning: Vehicle 'motorcycle_10536'; junction collision with vehicle 'car_11891', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27922.00, stage=move.
+Warning: Vehicle 'car_12176'; junction collision with vehicle 'car_9704', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=27926.00, stage=move.
+Warning: Vehicle 'motorcycle_10632'; junction collision with vehicle 'car_11891', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27926.00, stage=move.
+Warning: Vehicle 'car_10498'; junction collision with vehicle 'car_11891', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27928.00, stage=move.
+Warning: Vehicle 'motorcycle_12454'; junction collision with vehicle 'motorcycle_10632', lane=':3239033059_0_1', gap=-1.00, latGap=0.00, time=27976.00, stage=move.
+Warning: Vehicle 'car_12057'; junction collision with vehicle 'car_10662', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=27977.00, stage=move.
+Warning: Vehicle 'motorcycle_10611'; side collision with vehicle 'car_10662', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=27983.00, stage=laneChange.
+Warning: Vehicle 'car_10528'; junction collision with vehicle 'car_12290', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=27985.00, stage=move.
+Warning: Person 'N1_S.454_r2' is jammed on edge ':cluster_5185052119_6073814520_8317480751_8318493517_c1', time=28020.00.
+Warning: Vehicle 'motorcycle_12168' collision with person 'N1_S.454_r2', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_0', time=28021.00, stage=events.
+Warning: Vehicle 'motorcycle_10794'; collision with vehicle 'motorcycle_10772', lane='-328679916#0_2', gap=-2.33, latGap=-0.03, time=28021.00, stage=move.
+Warning: Vehicle 'motorcycle_12497'; junction collision with vehicle 'car_10635', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=28025.00, stage=move.
+Warning: Vehicle 'car_10635'; junction collision with vehicle 'motorcycle_12298', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=28029.00, stage=move.
+Warning: Vehicle 'car_10635'; junction collision with vehicle 'motorcycle_12371', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=28046.00, stage=move.
+Warning: Vehicle 'car_10635'; junction collision with vehicle 'motorcycle_12363', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=28048.00, stage=move.
+Warning: Vehicle 'motorcycle_13143'; junction collision with vehicle 'motorcycle_10730', lane=':3239033059_0_1', gap=-1.00, latGap=0.00, time=28085.00, stage=move.
+Warning: Vehicle 'motorcycle_10794'; junction collision with vehicle 'car_12176', lane=':cluster_5185052119_6073814520_8317480751_8318493517_9_0', gap=-1.00, latGap=0.00, time=28087.00, stage=move.
+Warning: Vehicle 'car_12959'; junction collision with vehicle 'motorcycle_10794', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=28089.00, stage=move.
+Warning: Vehicle 'motorcycle_13126'; junction collision with vehicle 'car_13152', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=28094.00, stage=move.
+Warning: Vehicle 'car_10754'; junction collision with vehicle 'car_12176', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=28094.00, stage=move.
+Warning: Vehicle 'motorcycle_10840'; junction collision with vehicle 'motorcycle_10629', lane=':cluster_5185052119_6073814520_8317480751_8318493517_8_0', gap=-1.00, latGap=0.00, time=28100.00, stage=move.
+Warning: Vehicle 'car_12189'; junction collision with vehicle 'car_10734', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=28101.00, stage=move.
+Warning: Vehicle 'car_10830'; junction collision with vehicle 'car_12176', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=28108.00, stage=move.
+Warning: Vehicle 'motorcycle_13145'; junction collision with vehicle 'car_10846', lane=':cluster_10773658604_5185052120_14_1', gap=-1.00, latGap=0.00, time=28147.00, stage=move.
+Warning: Vehicle 'car_10830'; junction collision with vehicle 'car_12487', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=28162.00, stage=move.
+Warning: Vehicle 'motorcycle_12519'; junction collision with vehicle 'car_10830', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=28165.00, stage=move.
+Warning: Vehicle 'car_13419'; collision with vehicle 'motorcycle_13128', lane='-156424420#7_1', gap=-3.83, latGap=-0.60, time=28251.00, stage=move.
+Warning: Vehicle 'car_10980'; junction collision with vehicle 'motorcycle_12455', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=28277.00, stage=move.
+Warning: Vehicle 'car_10937'; junction collision with vehicle 'bus_12612', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=28282.00, stage=move.
+Warning: Vehicle 'car_12685'; junction collision with vehicle 'car_10937', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=28287.00, stage=move.
+Warning: Vehicle 'motorcycle_12724'; junction collision with vehicle 'car_10980', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=28326.00, stage=move.
+Warning: Vehicle 'car_12611'; junction collision with vehicle 'car_10980', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=28333.00, stage=move.
+Warning: Vehicle 'car_12490'; junction collision with vehicle 'car_10980', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=28335.00, stage=move.
+Warning: Vehicle 'motorcycle_10698'; junction collision with vehicle 'motorcycle_11032', lane=':3239033059_0_1', gap=-1.00, latGap=0.00, time=28336.00, stage=move.
+Warning: Vehicle 'motorcycle_11157'; junction collision with vehicle 'car_11036', lane=':cluster_5185052119_6073814520_8317480751_8318493517_8_0', gap=-1.00, latGap=0.00, time=28344.00, stage=move.
+Warning: Vehicle 'car_11074'; junction collision with vehicle 'motorcycle_12947', lane=':cluster_5185052119_6073814520_8317480751_8318493517_9_0', gap=-1.00, latGap=0.00, time=28348.00, stage=move.
+Warning: Vehicle 'car_11163'; junction collision with vehicle 'motorcycle_12701', lane=':cluster_10773658604_5185052120_7_0', gap=-1.00, latGap=0.00, time=28392.00, stage=move.
+Warning: Vehicle 'car_11131'; junction collision with vehicle 'motorcycle_12671', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28399.00, stage=move.
+Warning: Vehicle 'car_12685'; junction collision with vehicle 'car_11131', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=28400.00, stage=move.
+Warning: Vehicle 'car_11131'; junction collision with vehicle 'car_12887', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=28443.00, stage=move.
+Warning: Vehicle 'car_11235'; junction collision with vehicle 'motorcycle_12764', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28450.00, stage=move.
+Warning: Vehicle 'car_10819'; junction collision with vehicle 'motorcycle_12764', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28456.00, stage=move.
+Warning: Vehicle 'motorcycle_13306'; junction collision with vehicle 'motorcycle_13299', lane=':cluster_5185052119_6073814520_8317480751_8318493517_39_0', gap=-1.00, latGap=0.00, time=28478.00, stage=move.
+Warning: Vehicle 'motorcycle_13392'; junction collision with vehicle 'car_11876', lane=':cluster_5185052119_6073814520_8317480751_8318493517_19_0', gap=-1.00, latGap=0.00, time=28480.00, stage=move.
+Warning: Vehicle 'motorcycle_13908'; junction collision with vehicle 'car_13855', lane=':cluster_5185052119_6073814520_8317480751_8318493517_1_0', gap=-1.00, latGap=0.00, time=28482.00, stage=move.
+Warning: Vehicle 'motorcycle_13148'; junction collision with vehicle 'motorcycle_13004', lane=':3239033059_8_0', gap=-1.00, latGap=0.00, time=28500.00, stage=move.
+Warning: Vehicle 'car_11334'; junction collision with vehicle 'car_12981', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=28519.00, stage=move.
+Warning: Vehicle 'car_13080'; junction collision with vehicle 'car_11334', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=28521.00, stage=move.
+Warning: Vehicle 'car_11334'; junction collision with vehicle 'car_13063', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=28524.00, stage=move.
+Warning: Vehicle 'car_13121'; junction collision with vehicle 'car_11334', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=28526.00, stage=move.
+Warning: Vehicle 'motorcycle_13089'; junction collision with vehicle 'motorcycle_12926', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=28566.00, stage=move.
+Warning: Vehicle 'motorcycle_13171'; junction collision with vehicle 'bus_10945', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=28566.00, stage=move.
+Warning: Vehicle 'car_10964'; junction collision with vehicle 'motorcycle_13171', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28569.00, stage=move.
+Warning: Vehicle 'motorcycle_13171'; junction collision with vehicle 'bus_11007', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=28574.00, stage=move.
+Warning: Vehicle 'car_13982'; junction collision with vehicle 'motorcycle_13089', lane=':cluster_10773658604_5185052120_25_0', gap=-1.00, latGap=0.00, time=28593.00, stage=move.
+Warning: Vehicle 'car_14055'; collision with vehicle 'RIZ-N1_N.94', lane='-156424420#9_1', gap=-8.80, latGap=-0.60, time=28658.00, stage=move.
+Warning: Vehicle 'car_14055'; collision with vehicle 'motorcycle_13837', lane='-156424420#9_1', gap=-4.48, latGap=-0.30, time=28660.00, stage=move.
+Warning: Vehicle 'car_14055'; collision with vehicle 'car_13915', lane='-156424420#9_1', gap=-1.13, latGap=-0.60, time=28671.00, stage=move.
+Warning: Vehicle 'car_14055'; collision with vehicle 'truck_14048', lane='-156424420#14_1', gap=-0.69, latGap=-0.60, time=28711.00, stage=move.
+Warning: Person 'N1_S.466_r7' is jammed on edge ':cluster_5185052119_6073814520_8317480751_8318493517_c1', time=28740.00.
+Warning: Person 'N1_S.466_r10' is jammed on edge ':cluster_5185052119_6073814520_8317480751_8318493517_c1', time=28740.00.
+Warning: Vehicle 'motorcycle_14326'; junction collision with vehicle 'motorcycle_11113', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=28740.00, stage=move.
+Warning: Vehicle 'car_10879'; junction collision with vehicle 'RIZ-N1_S.95', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=28743.00, stage=move.
+Warning: Vehicle 'motorcycle_10968'; junction collision with vehicle 'RIZ-N1_S.95', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=28745.00, stage=move.
+Warning: Vehicle 'truck_10982'; junction collision with vehicle 'RIZ-N1_S.95', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=28750.00, stage=move.
+Warning: Vehicle 'motorcycle_11123' collision with person 'N1_S.466_r7', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_0', time=28751.00, stage=move.
+Warning: Vehicle 'motorcycle_11123' collision with person 'N1_S.466_r10', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_0', time=28752.00, stage=events.
+Warning: Vehicle 'car_13121'; junction collision with vehicle 'car_11149', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=28755.00, stage=move.
+Warning: Vehicle 'car_11149'; junction collision with vehicle 'motorcycle_13266', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28758.00, stage=move.
+Warning: Vehicle 'RIZ-N1_S.95'; junction collision with vehicle 'motorcycle_14306', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=28761.00, stage=move.
+Warning: Vehicle 'motorcycle_11188'; junction collision with vehicle 'motorcycle_13266', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28763.00, stage=move.
+Warning: Vehicle 'car_13121'; junction collision with vehicle 'truck_11121', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=28766.00, stage=move.
+Warning: Vehicle 'car_11092'; side collision with vehicle 'car_9917', lane='-894801641_1', gap=-7.48, latGap=-0.40, time=28792.00, stage=laneChange.
+Warning: Vehicle 'car_11092'; collision with vehicle 'car_13261', lane='894801641_1', gap=-5.04, latGap=-0.20, time=28794.00, stage=move.
+Warning: Vehicle 'motorcycle_13404'; junction collision with vehicle 'motorcycle_13384', lane=':cluster_10773658604_5185052120_16_0', gap=-1.00, latGap=0.00, time=28800.00, stage=move.
+Warning: Vehicle 'motorcycle_14193'; junction collision with vehicle 'truck_11121', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=28806.00, stage=move.
+Warning: Vehicle 'car_11174'; junction collision with vehicle 'car_13185', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28808.00, stage=move.
+Warning: Vehicle 'car_11174'; junction collision with vehicle 'motorcycle_14193', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28808.00, stage=move.
+Warning: Vehicle 'motorcycle_11244'; junction collision with vehicle 'car_13185', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28810.00, stage=move.
+Warning: Vehicle 'motorcycle_11197'; junction collision with vehicle 'motorcycle_14193', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28810.00, stage=move.
+Warning: Vehicle 'motorcycle_11244'; junction collision with vehicle 'motorcycle_14193', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28810.00, stage=move.
+Warning: Vehicle 'motorcycle_11239'; junction collision with vehicle 'car_13185', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28812.00, stage=move.
+Warning: Vehicle 'motorcycle_11239'; junction collision with vehicle 'motorcycle_14193', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28812.00, stage=move.
+Warning: Vehicle 'motorcycle_11225'; junction collision with vehicle 'motorcycle_14193', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28818.00, stage=move.
+Warning: Vehicle 'car_11591' collision with person 'p4834', lane=':cluster_5185052119_6073814520_8317480751_8318493517_30_0', time=28819.00, stage=events.
+Warning: Vehicle 'bus_11194'; junction collision with vehicle 'motorcycle_14193', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28827.00, stage=move.
+Warning: Vehicle 'car_14346'; junction collision with vehicle 'motorcycle_13562', lane=':cluster_10773658604_5185052120_11_0', gap=-1.00, latGap=0.00, time=28834.00, stage=move.
+Warning: Vehicle 'car_14249'; junction collision with vehicle 'RIZ-FRS_S.96', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=28878.00, stage=move.
+Warning: Vehicle 'car_10670'; junction collision with vehicle 'motorcycle_13565', lane=':cluster_5185052119_6073814520_8317480751_8318493517_3_0', gap=-1.00, latGap=0.00, time=28899.00, stage=move.
+Warning: Vehicle 'motorcycle_11826'; junction collision with vehicle 'motorcycle_11282', lane=':cluster_5185052119_6073814520_8317480751_8318493517_5_0', gap=-1.00, latGap=0.00, time=28920.00, stage=move.
+Warning: Vehicle 'truck_11274'; junction collision with vehicle 'car_13378', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28926.00, stage=move.
+Warning: Vehicle 'motorcycle_11298'; junction collision with vehicle 'car_13378', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28929.00, stage=move.
+Warning: Vehicle 'motorcycle_11473'; side collision with vehicle 'car_11433', lane=':cluster_5185052119_6073814520_8317480751_8318493517_8_0', gap=-1.00, latGap=0.00, time=28929.00, stage=laneChange.
+Warning: Vehicle 'car_11433'; junction collision with vehicle 'car_13378', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28931.00, stage=move.
+Warning: Vehicle 'motorcycle_11318'; side collision with vehicle 'car_13378', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28937.00, stage=laneChange.
+Warning: Vehicle 'motorcycle_11295'; junction collision with vehicle 'car_13378', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=28946.00, stage=move.
+Warning: Vehicle 'motorcycle_13700'; junction collision with vehicle 'car_13438', lane=':cluster_10773658604_5185052120_14_1', gap=-1.00, latGap=0.00, time=28992.00, stage=move.
+Warning: Vehicle 'motorcycle_13700'; junction collision with vehicle 'car_11480', lane=':cluster_10773658604_5185052120_14_1', gap=-1.00, latGap=0.00, time=28993.00, stage=move.
+Warning: Vehicle 'car_11174'; junction collision with vehicle 'RIZ-N1_S.96', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29023.00, stage=move.
+Warning: Vehicle 'car_11989'; junction collision with vehicle 'RIZ-N1_S.96', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29025.00, stage=move.
+Warning: Vehicle 'car_14548'; junction collision with vehicle 'RIZ-N1_S.96', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29030.00, stage=move.
+Warning: Vehicle 'car_11207'; junction collision with vehicle 'RIZ-N1_S.96', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29032.00, stage=move.
+Warning: Vehicle 'RIZ-N1_S.96'; junction collision with vehicle 'car_14457', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=29034.00, stage=move.
+Warning: Vehicle 'RIZ-N1_S.96'; junction collision with vehicle 'bus_11194', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=29038.00, stage=move.
+Warning: Vehicle 'car_14645'; junction collision with vehicle 'RIZ-N1_S.96', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29041.00, stage=move.
+Warning: Vehicle 'car_11262'; junction collision with vehicle 'RIZ-N1_S.96', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29047.00, stage=move.
+Warning: Vehicle 'motorcycle_11380'; junction collision with vehicle 'motorcycle_13770', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29050.00, stage=move.
+Warning: Vehicle 'motorcycle_13770'; junction collision with vehicle 'motorcycle_11395', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=29050.00, stage=move.
+Warning: Vehicle 'car_11365' performs emergency braking on lane '-328679915_1' with decel=9.00, wished=4.50, severity=1.00, time=29054.00.
+Warning: Vehicle 'car_9917'; junction collision with vehicle 'RIZ-N1_S.96', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29063.00, stage=move.
+Warning: Vehicle 'truck_11372'; junction collision with vehicle 'car_13676', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29069.00, stage=move.
+Warning: Vehicle 'truck_11372'; junction collision with vehicle 'motorcycle_13770', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29069.00, stage=move.
+Warning: Vehicle 'car_13785'; junction collision with vehicle 'car_14959', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=29104.00, stage=move.
+Warning: Vehicle 'motorcycle_14926'; side collision with vehicle 'car_12301', lane=':3239033059_2_0', gap=-1.00, latGap=0.00, time=29109.00, stage=laneChange.
+Warning: Vehicle 'N1_N.450'; junction collision with vehicle 'car_13785', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29112.00, stage=move.
+Warning: Vehicle 'motorcycle_11455'; junction collision with vehicle 'car_13785', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29114.00, stage=move.
+Warning: Vehicle 'truck_11423'; junction collision with vehicle 'car_13785', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29128.00, stage=move.
+Warning: Vehicle 'car_13886'; junction collision with vehicle 'motorcycle_11497', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=29166.00, stage=move.
+Warning: Vehicle 'car_11495'; junction collision with vehicle 'car_13886', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29169.00, stage=move.
+Warning: Vehicle 'motorcycle_14697'; junction collision with vehicle 'RIZ-FRS_S.97', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29184.00, stage=move.
+Warning: Vehicle 'RIZ-FRS_S.97'; junction collision with vehicle 'bus_11319', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=29191.00, stage=move.
+Warning: Vehicle 'motorcycle_13993'; side collision with vehicle 'motorcycle_13966', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=29229.00, stage=laneChange.
+Warning: Vehicle 'car_11557'; junction collision with vehicle 'motorcycle_14039', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=29238.00, stage=move.
+Warning: Vehicle 'bus_14005'; junction collision with vehicle 'motorcycle_11631', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=29285.00, stage=move.
+Warning: Vehicle 'car_13977'; junction collision with vehicle 'car_15284', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=29286.00, stage=move.
+Warning: Vehicle 'car_13977'; junction collision with vehicle 'bus_11574', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=29293.00, stage=move.
+Warning: Vehicle 'truck_11575'; junction collision with vehicle 'car_13977', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29301.00, stage=move.
+Warning: Vehicle 'car_11582'; junction collision with vehicle 'car_13977', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29303.00, stage=move.
+Warning: Vehicle 'motorcycle_11602'; junction collision with vehicle 'car_13977', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29305.00, stage=move.
+Warning: Vehicle 'car_11611'; junction collision with vehicle 'car_13977', lane=':cluster_5185052119_6073814520_8317480751_8318493517_6_1', gap=-1.00, latGap=0.00, time=29308.00, stage=move.
+Warning: Vehicle 'motorcycle_11460'; junction collision with vehicle 'RIZ-N1_S.97', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29348.00, stage=move.
+Warning: Vehicle 'car_14086'; junction collision with vehicle 'car_11634', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=29361.00, stage=move.
+Warning: Vehicle 'motorcycle_14081'; side collision with vehicle 'car_11634', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=29363.00, stage=laneChange.
+Warning: Vehicle 'car_14916'; junction collision with vehicle 'bus_11639', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=29364.00, stage=move.
+Warning: Vehicle 'car_14183'; junction collision with vehicle 'car_11634', lane=':3239033059_8_1', gap=-1.00, latGap=0.00, time=29369.00, stage=move.
+Warning: Vehicle 'motorcycle_15391'; junction collision with vehicle 'car_15163', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=29415.00, stage=move.
+Warning: Vehicle 'car_11703'; junction collision with vehicle 'car_14076', lane=':cluster_10773658604_5185052120_5_1', gap=-1.00, latGap=0.00, time=29419.00, stage=move.
+Warning: Vehicle 'motorcycle_15341'; side collision with vehicle 'motorcycle_14368', lane=':cluster_5185052119_6073814520_8317480751_8318493517_23_1', gap=-1.00, latGap=0.00, time=29424.00, stage=laneChange.
+Warning: Vehicle 'motorcycle_14169'; junction collision with vehicle 'motorcycle_11717', lane=':cluster_5185052119_6073814520_8317480751_8318493517_25_0', gap=-1.00, latGap=0.00, time=29428.00, stage=move.
+Warning: Vehicle 'motorcycle_15712'; junction collision with vehicle 'motorcycle_15746', lane=':cluster_5185052119_6073814520_8317480751_8318493517_1_0', gap=-1.00, latGap=0.00, time=29558.00, stage=move.
+Warning: Vehicle 'motorcycle_15596'; junction collision with vehicle 'car_13442', lane=':cluster_5185052119_6073814520_8317480751_8318493517_19_0', gap=-1.00, latGap=0.00, time=29559.00, stage=move.
+Warning: Vehicle 'car_12931'; junction collision with vehicle 'RIZ-N1_S.98', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29620.00, stage=move.
+Warning: Vehicle 'car_15550'; junction collision with vehicle 'RIZ-N1_S.98', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29624.00, stage=move.
+Warning: Vehicle 'truck_11718'; junction collision with vehicle 'RIZ-N1_S.98', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29629.00, stage=move.
+Warning: Vehicle 'motorcycle_11726'; junction collision with vehicle 'RIZ-N1_S.98', lane=':5305514384_3_1', gap=-1.00, latGap=0.00, time=29629.00, stage=move.
+Warning: Vehicle 'RIZ-N1_S.98'; junction collision with vehicle 'motorcycle_15873', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=29635.00, stage=move.
+Warning: Vehicle 'car_15396' collision with person 'p4966', lane=':cluster_10773658604_5185052120_18_0', time=29640.00, stage=events.
+Warning: Vehicle 'RIZ-N1_S.98'; junction collision with vehicle 'motorcycle_15893', lane=':5305514384_7_0', gap=-1.00, latGap=0.00, time=29641.00, stage=move.
+Warning: Vehicle 'car_15396' collision with person 'p4987', lane=':cluster_10773658604_5185052120_18_0', time=29760.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p4999', lane=':cluster_10773658604_5185052120_18_0', time=29820.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p4995', lane=':cluster_10773658604_5185052120_18_0', time=29820.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5001', lane=':cluster_10773658604_5185052120_18_0', time=29880.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5014', lane=':cluster_10773658604_5185052120_18_0', time=29940.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5029', lane=':cluster_10773658604_5185052120_18_0', time=29958.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5028', lane=':cluster_10773658604_5185052120_18_0', time=30000.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5033', lane=':cluster_10773658604_5185052120_18_0', time=30060.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5056', lane=':cluster_10773658604_5185052120_18_0', time=30120.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5063', lane=':cluster_10773658604_5185052120_18_0', time=30180.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5090', lane=':cluster_10773658604_5185052120_18_0', time=30300.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5149', lane=':cluster_10773658604_5185052120_18_0', time=30660.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5180', lane=':cluster_10773658604_5185052120_18_0', time=30840.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5221', lane=':cluster_10773658604_5185052120_18_0', time=31080.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5218', lane=':cluster_10773658604_5185052120_18_0', time=31140.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5256', lane=':cluster_10773658604_5185052120_18_0', time=31260.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5260', lane=':cluster_10773658604_5185052120_18_0', time=31320.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5278', lane=':cluster_10773658604_5185052120_18_0', time=31400.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5289', lane=':cluster_10773658604_5185052120_18_0', time=31500.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5295', lane=':cluster_10773658604_5185052120_18_0', time=31560.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5301', lane=':cluster_10773658604_5185052120_18_0', time=31620.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5359', lane=':cluster_10773658604_5185052120_18_0', time=31880.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5386', lane=':cluster_10773658604_5185052120_18_0', time=31998.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5375', lane=':cluster_10773658604_5185052120_18_0', time=32000.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5396', lane=':cluster_10773658604_5185052120_18_0', time=32100.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5424', lane=':cluster_10773658604_5185052120_18_0', time=32220.00, stage=events.
+Warning: Vehicle 'motorcycle_20312'; collision with vehicle 'truck_20025', lane='156424420#22_1', gap=-0.24, latGap=-0.10, time=32236.00, stage=move.
+Warning: Vehicle 'motorcycle_20312'; collision with vehicle 'bus_20038', lane='156424420#22_1', gap=-7.40, latGap=-0.10, time=32237.00, stage=move.
+Warning: Vehicle 'motorcycle_20312'; collision with vehicle 'motorcycle_20052', lane='156424420#22_1', gap=-4.62, latGap=-0.10, time=32238.00, stage=move.
+Warning: Vehicle 'car_15396' collision with person 'p5505', lane=':cluster_10773658604_5185052120_18_0', time=32760.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5512', lane=':cluster_10773658604_5185052120_18_0', time=32760.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5526', lane=':cluster_10773658604_5185052120_18_0', time=32880.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5540', lane=':cluster_10773658604_5185052120_18_0', time=32958.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5565', lane=':cluster_10773658604_5185052120_18_0', time=33076.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5554', lane=':cluster_10773658604_5185052120_18_0', time=33120.00, stage=events.
+Warning: Vehicle 'truck_22116' performs emergency braking on lane '92878385#0_1' with decel=7.00, wished=4.00, severity=1.00, time=33501.00.
+Warning: Vehicle 'car_15396' collision with person 'p5636', lane=':cluster_10773658604_5185052120_18_0', time=33600.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5653', lane=':cluster_10773658604_5185052120_18_0', time=33720.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5687', lane=':cluster_10773658604_5185052120_18_0', time=33798.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5686', lane=':cluster_10773658604_5185052120_18_0', time=33840.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5703', lane=':cluster_10773658604_5185052120_18_0', time=33900.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5702', lane=':cluster_10773658604_5185052120_18_0', time=33900.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5716', lane=':cluster_10773658604_5185052120_18_0', time=33960.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5713', lane=':cluster_10773658604_5185052120_18_0', time=33960.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5791', lane=':cluster_10773658604_5185052120_18_0', time=34440.00, stage=events.
+Warning: Vehicle 'motorcycle_24719'; junction collision with vehicle 'motorcycle_24756', lane=':cluster_5185052119_6073814520_8317480751_8318493517_1_0', gap=-1.00, latGap=0.00, time=34898.00, stage=move.
+Warning: Vehicle 'car_15396' collision with person 'p5914', lane=':cluster_10773658604_5185052120_18_0', time=35100.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5958', lane=':cluster_10773658604_5185052120_18_0', time=35400.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p5999', lane=':cluster_10773658604_5185052120_18_0', time=35659.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p6005', lane=':cluster_10773658604_5185052120_18_0', time=35700.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p6009', lane=':cluster_10773658604_5185052120_18_0', time=35760.00, stage=events.
+Warning: Vehicle 'car_15396' collision with person 'p6031', lane=':cluster_10773658604_5185052120_18_0', time=35940.00, stage=events.

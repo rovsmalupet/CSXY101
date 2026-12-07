@@ -1,0 +1,152 @@
+{
+  "optimal_check": {
+    "private_cars": {
+      "trips": 3773,
+      "travel_time_min": 9.89,
+      "speed_kmh": 14.73
+    },
+    "motorcycles": {
+      "trips": 9333,
+      "travel_time_min": 7.51,
+      "speed_kmh": 16.89
+    },
+    "private_vehicles": {
+      "trips": 13106,
+      "travel_time_min": 8.2,
+      "speed_kmh": 16.27
+    },
+    "jeepneys": {
+      "trips": 366,
+      "travel_time_min": 13.25,
+      "speed_kmh": 11.88
+    },
+    "passenger_walk_to_the_road_m": 67.8,
+    "passenger_walk_from_the_jeepney_m": 63.7,
+    "passenger_walk_total_m": 129.5,
+    "rider_walk_from_the_jeepney_m": 62.3,
+    "passenger_wait_min": 1.51,
+    "walked_the_whole_way": 0,
+    "walked_the_whole_way_m": null
+  },
+  "passengers": {
+    "appeared": 1832,
+    "got_off_inside": 847,
+    "rode_out_of_the_area": 897,
+    "walk_to_the_road_min": 1.0,
+    "wait_min": 1.51,
+    "longest_wait_min": 14.83,
+    "ride_min": 4.64,
+    "walk_from_the_jeepney_min": 0.92,
+    "door_to_door_min": 7.69,
+    "until_out_of_the_area_min": 7.52
+  },
+  "riders": {
+    "came_in": 7453,
+    "got_off_inside": 3498,
+    "rode_out_of_the_area": 3288
+  },
+  "jeepneys": {
+    "trips": 366,
+    "trip_min": 13.25,
+    "stops": 2249,
+    "stop_s": 15.8
+  },
+  "flagdown": {
+    "flag-downs": 1697,
+    "flagged while walking": 0,
+    "flagged jeepney drove past": 0,
+    "full jeepney drove past": 398
+  },
+  "other_traffic": {
+    "trips": 13929,
+    "trip_min": 8.33,
+    "time_loss_s": 320.2
+  },
+  "collisions": 1025,
+  "teleports": 0,
+  "counts": {
+    "rows": [
+      {
+        "site": "Balibago N1",
+        "video": "traffic_count_Balibago_morning_Nov14",
+        "when": "07:10-07:40",
+        "direction": "N",
+        "simulated": {
+          "car": 230,
+          "motorcycle": 864,
+          "large": 146,
+          "all": 1241
+        },
+        "video_count": {
+          "car": 438,
+          "motorcycle": 1697,
+          "large": 286,
+          "all": 2421
+        },
+        "geh": {
+          "car": 11.4,
+          "motorcycle": 23.3,
+          "large": 9.5,
+          "all": 27.6
+        }
+      },
+      {
+        "site": "Balibago N1",
+        "video": "traffic_count_Balibago_morning_Nov14",
+        "when": "07:10-07:40",
+        "direction": "S",
+        "simulated": {
+          "car": 196,
+          "motorcycle": 656,
+          "large": 124,
+          "all": 977
+        },
+        "video_count": {
+          "car": 274,
+          "motorcycle": 746,
+          "large": 150,
+          "all": 1170
+        },
+        "geh": {
+          "car": 5.1,
+          "motorcycle": 3.4,
+          "large": 2.2,
+          "all": 5.9
+        }
+      },
+      {
+        "site": "Tagapo Rizal",
+        "video": "traffic_count_Tagapo_morning",
+        "when": "07:27-07:37 + 08:02-08:13",
+        "direction": "both",
+        "simulated": {
+          "car": 419,
+          "motorcycle": 1376,
+          "large": 126,
+          "all": 1922
+        },
+        "video_count": {
+          "car": 419,
+          "motorcycle": 1356,
+          "large": 123,
+          "all": 1899
+        },
+        "geh": {
+          "car": 0.0,
+          "motorcycle": 0.6,
+          "large": 0.3,
+          "all": 0.5
+        }
+      }
+    ],
+    "cells": 9,
+    "geh_below_5": 5
+  },
+  "sumo_warnings": 1039,
+  "ended": "10:00:00",
+  "run_time_s": 537,
+  "traffic": true,
+  "behaviour": "designated stops every 200 m",
+  "spacing_m": 200.0,
+  "traffic_scale": 1.0
+}

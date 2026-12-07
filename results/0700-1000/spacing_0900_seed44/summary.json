@@ -144,8 +144,9 @@
   },
   "sumo_warnings": 953,
   "ended": "10:00:00",
-  "run_time_s": 413,
+  "run_time_s": 268,
   "traffic": true,
   "behaviour": "designated stops every 900 m",
-  "spacing_m": 900.0
+  "spacing_m": 900.0,
+  "traffic_scale": 1.0
 }

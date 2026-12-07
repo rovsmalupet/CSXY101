@@ -1,6 +1,6 @@
 Starting SUMO (designated stops every 800 m), 07:00:00 until 10:00:00, with the counted traffic. SUMO's messages go to output/sumo.log
-  08:00:00 simulated (125 s)
-  10:00:00 simulated (427 s)
+  08:00:00 simulated (65 s)
+  10:00:00 simulated (252 s)
 
 Traffic counts: simulated vs video, vehicles an hour (GEH < 5 is a good match)
   Balibago N1 07:10-07:40 N     car   230 vs   438 (GEH 11.4)  motorcycle   844 vs  1697 (GEH 23.9)  large   138 vs   286 (GEH 10.2)  all  1213 vs  2421 (GEH 28.4)
@@ -60,4 +60,4 @@ Commuters
   walked the whole way (mean, m)                    457.0
 Traffic counts with GEH < 5                  6 of 9
 
-Until 10:00:00, took 428 s. Wrote output/summary.json
+Until 10:00:00, took 253 s. Wrote output/summary.json

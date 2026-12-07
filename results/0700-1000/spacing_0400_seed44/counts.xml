@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-03T08:43:14.513047+08:00 by Eclipse SUMO sumo 1.27.0
+<!-- generated on 2026-12-07T04:03:31.125197+08:00 by Eclipse SUMO sumo 1.27.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
-        <net-file value="C:\Users\user\Desktop\THESIS\CSXY101\network/tagapo.net.xml"/>
-        <route-files value="C:\Users\user\Desktop\THESIS\CSXY101\demand\stops_400\jeepneys_loaded.rou.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\stops_400\passengers.rou.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\traffic.rou.xml"/>
-        <additional-files value="C:\Users\user\Desktop\THESIS\CSXY101\network\barangays.poly.xml,C:\Users\user\Desktop\THESIS\CSXY101\network\signals.add.xml,C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_0400_seed44\counts.add.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\stops_400\jeepney_stops.add.xml"/>
+        <net-file value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network/tagapo.net.xml"/>
+        <route-files value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\stops_400\jeepneys_loaded.rou.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\stops_400\passengers.rou.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\traffic.rou.xml"/>
+        <additional-files value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network\barangays.poly.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network\signals.add.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\spacing_0400_seed44\counts.add.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\stops_400\jeepney_stops.add.xml"/>
     </input>
 
     <output>
-        <tripinfo-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_0400_seed44\tripinfo.xml"/>
-        <stop-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_0400_seed44\stops.xml"/>
-        <statistic-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\spacing_0400_seed44\statistics.xml"/>
+        <tripinfo-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\spacing_0400_seed44\tripinfo.xml"/>
+        <stop-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\spacing_0400_seed44\stops.xml"/>
+        <statistic-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\spacing_0400_seed44\statistics.xml"/>
     </output>
 
     <time>
@@ -34,7 +34,7 @@
     </report>
 
     <traci_server>
-        <remote-port value="61583"/>
+        <remote-port value="58694"/>
     </traci_server>
 
     <random_number>

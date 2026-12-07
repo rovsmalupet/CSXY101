@@ -144,8 +144,9 @@
   },
   "sumo_warnings": 894,
   "ended": "10:00:00",
-  "run_time_s": 1305,
+  "run_time_s": 975,
   "traffic": true,
   "behaviour": "flag-down",
-  "spacing_m": null
+  "spacing_m": null,
+  "traffic_scale": 1.0
 }

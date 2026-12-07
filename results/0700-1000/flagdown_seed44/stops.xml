@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-03T08:36:57.773670+08:00 by Eclipse SUMO sumo 1.27.0
+<!-- generated on 2026-12-07T03:58:55.402959+08:00 by Eclipse SUMO sumo 1.27.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
-        <net-file value="C:\Users\user\Desktop\THESIS\CSXY101\network/tagapo.net.xml"/>
-        <route-files value="C:\Users\user\Desktop\THESIS\CSXY101\demand\jeepneys_loaded.rou.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\passengers.rou.xml,C:\Users\user\Desktop\THESIS\CSXY101\demand\traffic.rou.xml"/>
-        <additional-files value="C:\Users\user\Desktop\THESIS\CSXY101\network\barangays.poly.xml,C:\Users\user\Desktop\THESIS\CSXY101\network\signals.add.xml,C:\Users\user\Desktop\THESIS\CSXY101\output\runs\flagdown_seed44\counts.add.xml"/>
+        <net-file value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network/tagapo.net.xml"/>
+        <route-files value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\jeepneys_loaded.rou.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\passengers.rou.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\demand\traffic.rou.xml"/>
+        <additional-files value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network\barangays.poly.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\network\signals.add.xml,C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\flagdown_seed44\counts.add.xml"/>
     </input>
 
     <output>
-        <tripinfo-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\flagdown_seed44\tripinfo.xml"/>
-        <stop-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\flagdown_seed44\stops.xml"/>
-        <statistic-output value="C:\Users\user\Desktop\THESIS\CSXY101\output\runs\flagdown_seed44\statistics.xml"/>
+        <tripinfo-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\flagdown_seed44\tripinfo.xml"/>
+        <stop-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\flagdown_seed44\stops.xml"/>
+        <statistic-output value="C:\Users\Mac\Desktop\school\CXSY101\CSXY101\output\runs\flagdown_seed44\statistics.xml"/>
     </output>
 
     <time>
@@ -34,7 +34,7 @@
     </report>
 
     <traci_server>
-        <remote-port value="64287"/>
+        <remote-port value="62165"/>
     </traci_server>
 
     <random_number>

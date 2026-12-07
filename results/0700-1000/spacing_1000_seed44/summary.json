@@ -1,68 +1,68 @@
 {
   "optimal_check": {
     "private_cars": {
-      "trips": 3805,
-      "travel_time_min": 8.33,
-      "speed_kmh": 16.16
+      "trips": 3817,
+      "travel_time_min": 8.51,
+      "speed_kmh": 16.04
     },
     "motorcycles": {
-      "trips": 9478,
-      "travel_time_min": 6.54,
-      "speed_kmh": 18.27
+      "trips": 9469,
+      "travel_time_min": 6.6,
+      "speed_kmh": 18.26
     },
     "private_vehicles": {
-      "trips": 13283,
-      "travel_time_min": 7.05,
-      "speed_kmh": 17.66
+      "trips": 13286,
+      "travel_time_min": 7.15,
+      "speed_kmh": 17.63
     },
     "jeepneys": {
-      "trips": 385,
-      "travel_time_min": 9.67,
-      "speed_kmh": 15.45
+      "trips": 384,
+      "travel_time_min": 10.0,
+      "speed_kmh": 15.39
     },
-    "passenger_walk_to_the_road_m": 219.1,
-    "passenger_walk_from_the_jeepney_m": 191.1,
-    "passenger_walk_total_m": 386.7,
+    "passenger_walk_to_the_road_m": 219.2,
+    "passenger_walk_from_the_jeepney_m": 191.4,
+    "passenger_walk_total_m": 387.5,
     "rider_walk_from_the_jeepney_m": 233.4,
-    "passenger_wait_min": 1.26,
+    "passenger_wait_min": 1.27,
     "walked_the_whole_way": 352,
     "walked_the_whole_way_m": 456.4
   },
   "passengers": {
     "appeared": 1467,
-    "got_off_inside": 487,
+    "got_off_inside": 486,
     "rode_out_of_the_area": 895,
-    "walk_to_the_road_min": 3.02,
-    "wait_min": 1.26,
-    "longest_wait_min": 5.95,
-    "ride_min": 3.83,
-    "walk_from_the_jeepney_min": 2.65,
-    "door_to_door_min": 10.99,
-    "until_out_of_the_area_min": 7.98
+    "walk_to_the_road_min": 3.03,
+    "wait_min": 1.27,
+    "longest_wait_min": 6.07,
+    "ride_min": 3.92,
+    "walk_from_the_jeepney_min": 2.64,
+    "door_to_door_min": 11.12,
+    "until_out_of_the_area_min": 8.07
   },
   "riders": {
     "came_in": 7588,
-    "got_off_inside": 3560,
-    "rode_out_of_the_area": 3457
+    "got_off_inside": 3546,
+    "rode_out_of_the_area": 3451
   },
   "jeepneys": {
-    "trips": 385,
-    "trip_min": 9.67,
-    "stops": 777,
-    "stop_s": 19.1
+    "trips": 384,
+    "trip_min": 10.0,
+    "stops": 773,
+    "stop_s": 19.0
   },
   "flagdown": {
-    "flag-downs": 1366,
+    "flag-downs": 1360,
     "flagged while walking": 0,
     "flagged jeepney drove past": 2,
-    "full jeepney drove past": 361
+    "full jeepney drove past": 393
   },
   "other_traffic": {
-    "trips": 14136,
-    "trip_min": 7.14,
-    "time_loss_s": 248.1
+    "trips": 14130,
+    "trip_min": 7.24,
+    "time_loss_s": 254.5
   },
-  "collisions": 1056,
+  "collisions": 1039,
   "teleports": 0,
   "counts": {
     "rows": [
@@ -142,10 +142,11 @@
     "cells": 9,
     "geh_below_5": 6
   },
-  "sumo_warnings": 1061,
+  "sumo_warnings": 1045,
   "ended": "10:00:00",
-  "run_time_s": 397,
+  "run_time_s": 263,
   "traffic": true,
   "behaviour": "designated stops every 1000 m",
-  "spacing_m": 1000.0
+  "spacing_m": 1000.0,
+  "traffic_scale": 1.0
 }

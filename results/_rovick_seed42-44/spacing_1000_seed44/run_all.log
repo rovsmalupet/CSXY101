@@ -1,0 +1,63 @@
+Starting SUMO (designated stops every 1000 m), 07:00:00 until 10:00:00, with the counted traffic. SUMO's messages go to output/sumo.log
+  08:00:00 simulated (118 s)
+  10:00:00 simulated (396 s)
+
+Traffic counts: simulated vs video, vehicles an hour (GEH < 5 is a good match)
+  Balibago N1 07:10-07:40 N     car   236 vs   438 (GEH 11.0)  motorcycle   878 vs  1697 (GEH 22.8)  large   146 vs   286 (GEH  9.5)  all  1261 vs  2421 (GEH 27.0)
+  Balibago N1 07:10-07:40 S     car   202 vs   274 (GEH  4.7)  motorcycle   712 vs   746 (GEH  1.3)  large   142 vs   150 (GEH  0.7)  all  1057 vs  1170 (GEH  3.4)
+  Balibago N1 11:27-11:57: the run stopped before this video ended
+  Balibago N1 14:10-14:40: the run stopped before this video ended
+  Tagapo Rizal 07:27-07:37 + 08:02-08:13 both  car   428 vs   419 (GEH  0.4)  motorcycle  1350 vs  1356 (GEH  0.1)  large   126 vs   123 (GEH  0.3)  all  1905 vs  1899 (GEH  0.1)
+  Tagapo Rizal 11:24-11:44: the run stopped before this video ended
+  Tagapo Rizal 14:22-14:43: the run stopped before this video ended
+  GEH < 5 in 6 of 9 direction-class cells (67%; the thesis's target: 85%)
+
+Passengers on the street who appeared        1467
+  got off inside the area                     487
+  rode out of the area                        895
+  walk to the road (mean, min)               3.02
+  wait by the road (mean, min)               1.26
+  wait by the road (longest, min)            5.95
+  ride (mean, min)                           3.83
+  walk from the jeepney (mean, min)          2.65
+  door to door (mean, min)                  10.99
+  until out of the area (mean, min)          7.98
+Riders aboard jeepneys coming in             7588
+  got off inside the area                    3560
+  rode out of the area                       3457
+Jeepney trips                                 385
+  trip (mean, min)                           9.67
+  stops                                       777
+  stop (mean, s)                             19.1
+Flag-downs                                   1366
+  while walking to the road                     0
+  flagged jeepney drove past                    2
+  full jeepney drove past                     361
+Cars, motorcycles, buses and trucks         14136
+  trip (mean, min)                           7.14
+  time lost to traffic (mean, s)            248.1
+Collisions (SUMO warnings)                   1056
+Teleports                                       0
+SUMO warnings (in sumo.log)                  1061
+
+For finding the optimal setup (designated stops every 1000 m)
+Traffic
+  private cars: speed (mean, km/h)                  16.16
+  private cars: travel time (mean, min)              8.33
+  motorcycles: speed (mean, km/h)                   18.27
+  motorcycles: travel time (mean, min)               6.54
+  cars + motorcycles: speed (mean, km/h)            17.66
+  cars + motorcycles: travel time (mean, min)        7.05
+  jeepneys: speed (mean, km/h)                      15.45
+  jeepneys: travel time (mean, min)                  9.67
+Commuters
+  passengers: walk to the jeepney (mean, m)         219.1
+  passengers: walk from the jeepney (mean, m)       191.1
+  passengers: walk in all (mean, m)                 386.7
+  riders: walk from the jeepney (mean, m)           233.4
+  passengers: wait (mean, min)                       1.26
+  walked the whole way, no stop near (people)         352
+  walked the whole way (mean, m)                    456.4
+Traffic counts with GEH < 5                  6 of 9
+
+Until 10:00:00, took 397 s. Wrote output/summary.json
